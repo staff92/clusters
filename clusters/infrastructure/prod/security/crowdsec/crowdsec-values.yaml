@@ -567,6 +567,14 @@ agent:
       podName: authelia-*
       program: authelia
       poll_without_inotify: true
+    - namespace: vault
+      podName: vault-vaultwarden-*
+      program: vaultwarden
+      poll_without_inotify: true
+    - namespace: media
+      podName: servarr-jellyfin-*
+      program: jellyfin
+      poll_without_inotify: true
     #- namespace: "" #ingress-nginx
     # -- to select pod logs to process
     #  podName: "" #ingress-nginx-controller-*

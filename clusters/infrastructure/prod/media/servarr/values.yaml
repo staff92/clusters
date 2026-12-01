@@ -108,6 +108,7 @@ jellyfin:
     annotations:
       #traefik.ingress.kubernetes.io/router.middlewares: traefik-crowdsec-bouncer@kubernetescrd
       #traefik.ingress.kubernetes.io/router.middlewares: traefik-botblocker@kubernetescrd
+      traefik.ingress.kubernetes.io/router.middlewares: traefik-crowdsec-bouncer@kubernetescrd
       gethomepage.dev/enabled: "true"
       gethomepage.dev/name: "Jellyfin"
       gethomepage.dev/description: "The Free Software Media System"
