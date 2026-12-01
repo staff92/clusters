@@ -519,6 +519,15 @@ add radarr/sonarr for upcoming
 
 ⚠️ Need tracearr 
 https://raw.githubusercontent.com/Tracearr/Media-Server-SSE/main/manifest.json
+
+inventory
+https://raw.githubusercontent.com/ivenos/jellyfin_inventory/main/manifest.json
+
+Filetransformation
+https://www.iamparadox.dev/jellyfin/plugins/manifest.json
+
+Seerrfin
+https://raw.githubusercontent.com/varunaditya-plus/SeerrFin/main/manifest.json
 ```
 
 Custom Login UI (Dashboad > Slogan)
