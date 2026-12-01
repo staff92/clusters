@@ -648,7 +648,7 @@ agent:
   ## @param agent.env Environment variables passed to the crowdsecurity/crowdsec container
   env:
     - name: COLLECTIONS
-      value: "crowdsecurity/traefik LePresidente/authelia crowdsecurity/vaultwarden crowdsecurity/whitelist-good-actors LePresidente/jellyfin crowdsecurity/k8s-audit"
+      value: "crowdsecurity/traefik LePresidente/authelia Dominic-Wagner/vaultwarden crowdsecurity/whitelist-good-actors LePresidente/jellyfin crowdsecurity/k8s-audit"
     # by default we configure the docker-logs parser to be able to parse docker logs in k8s
     # by default we disable local API on the agent pod
     # - name: SCENARIOS
