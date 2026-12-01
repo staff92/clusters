@@ -56,7 +56,7 @@ resources:
   # - media/musicseerr
 #! APPS
   # - app/irc
-  - app/mattermost
+  # - app/mattermost
   # - app/mirotalk
   # - app/gitea
   # - app/forgejo => https://code.forgejo.org/forgejo-helm/forgejo-helm and codeberg.org/wrenix/helm-charts/forgejo-runner (better license than gitea, same perf)
