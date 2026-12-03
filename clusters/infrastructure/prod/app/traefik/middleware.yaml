@@ -64,10 +64,11 @@ spec:
 
 
 # For kubernetes security checks => need ansible firewall role
- # - etcd (2379-2380)
- # - kubelet (10250)
+ # - etcd (2379-2380)    => 2380 open
+ # - kubelet (10250)     => 10250 open
  # - konnectivity (8132) 
  # - controler (9443)
+ # - kube api (6443)     => 6443 open  
  # - --anonymous-auth=false
  # - Pod Security Admission => baseline or restricted to block privilege pods
  # - RBAC (rbac-tool, audit2rbac, rakkess)
