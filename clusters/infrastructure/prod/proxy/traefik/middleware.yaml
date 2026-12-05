@@ -16,7 +16,7 @@ spec:
       captchaSiteKey: "${CAPTCHA_SITE_KEY}"
       captchaSecretKey: "${CAPTCHA_SECRET_KEY}"
       captchaGracePeriodSeconds: 1800
-      captchaHTMLFilePath: /captcha.html
+      # captchaHTMLFilePath: /captcha.html
 
 ---
 apiVersion: traefik.io/v1alpha1
