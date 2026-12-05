@@ -48,7 +48,7 @@ spec:
     # - CAPTHCA (homepage)
 
 # Need collections 
-    # crowdsecurity/vaultwarden
+    # Dominic-Wagner/vaultwarden
     # crowdsecurity/whitelist-good-actors
     # LePresidente/jellyfin
     # crowdsecurity/gitea   
@@ -63,12 +63,18 @@ spec:
     # crowdsecurity/sshd  => need cs-firewall-bouncer + agent directly on the node (no used)
 
 
+## Need to expose only ports 80 443 6443 22 ===> all other deny 
+
+## Need to check headscale ports
+## Tunnel WireGuard   ====>  41641/udp
+## STUN (DERP)  ===> 3478/udp
+
 # For kubernetes security checks => need ansible firewall role
- # - etcd (2379-2380)
- # - kubelet (10250)
+ # - etcd (2379-2380)    => 2380 open, 2379 closed     ===> --etcd-servers=unix:///run/k0s/kine/kine.sock:2379 OK && --metrics-bind-address=:2380 NOK => need firewall
+ # - kubelet (10250)     => 10250 open => 401 unauthorized OK 
  # - konnectivity (8132) 
  # - controler (9443)
- # - --anonymous-auth=false
+ # - kube api (6443)     => 6443 open   => 401 unauthorized OK   ==> --anonymous-auth=false  --authorization-mode=Node,RBAC
  # - Pod Security Admission => baseline or restricted to block privilege pods
  # - RBAC (rbac-tool, audit2rbac, rakkess)
  # - Kyverno 
