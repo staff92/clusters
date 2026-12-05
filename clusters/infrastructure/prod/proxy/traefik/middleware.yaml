@@ -2,6 +2,26 @@
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
+  name: crowdsec-captcha
+  namespace: traefik
+spec:
+  plugin:
+    crowdsec-bouncer:
+      enabled: true
+      crowdsecMode: stream
+      crowdsecLapiScheme: http
+      crowdsecLapiHost: crowdsec-service.crowdsec.svc.cluster.local:8080
+      crowdsecLapiKey: "${CROWDSEC_TRAEFIK_BOUNCER_KEY}"
+      captchaProvider: turnstile
+      captchaSiteKey: "${CAPTCHA_SITE_KEY}"
+      captchaSecretKey: "${CAPTCHA_SECRET_KEY}"
+      captchaGracePeriodSeconds: 1800
+      captchaHTMLFilePath: /captcha.html
+
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
   name: crowdsec-bouncer
   namespace: traefik
 spec:
