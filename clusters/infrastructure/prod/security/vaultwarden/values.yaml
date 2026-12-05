@@ -72,6 +72,7 @@ vaultwarden:
     WEBSOCKET_ENABLED: "1"
     DOMAIN: https://pwd.${CLUSTER_DOMAIN}
     SIGNUPS_ALLOWED: "false"
+    IP_HEADER: "X-Forwarded-For"
     SSO_ENABLED: "true"
     SSO_ONLY: "true"
     SSO_AUTHORITY: https://auth.${CLUSTER_DOMAIN}  

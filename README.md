@@ -1061,9 +1061,13 @@ cscli notifications list
 cscli allowlists list
 
 cscli metrics show appsec
+cscli metrics show parsers
+cscli metrics show acquisition
+
 
 cscli allowlists create maintenance -d "Test"
 cscli allowlists add maintenance 192.168.1.0/24 -d "Test"
+cscli allowlists inspect maintenance
 
 cscli decisions add --ip <IP> --duration 5m --reason "test"
 cscli parsers inspect crowdsecurity/public-dns-allowlist
