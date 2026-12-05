@@ -526,8 +526,8 @@ https://raw.githubusercontent.com/ivenos/jellyfin_inventory/main/manifest.json
 Filetransformation
 https://www.iamparadox.dev/jellyfin/plugins/manifest.json
 
-Seerrfin
-https://raw.githubusercontent.com/varunaditya-plus/SeerrFin/main/manifest.json
+Jellyfin-Enhanced
+https://raw.githubusercontent.com/n00bcodr/jellyfin-plugins/main/manifest.json
 ```
 
 Custom Login UI (Dashboad > Slogan)

@@ -10,10 +10,10 @@ resources:
   - storage/local-storage
   - storage/juicefs
 #! PROXY
-  - app/traefik
-  - app/metallb
-  - app/sablier
-  # - app/flagger
+  - proxy/traefik
+  - proxy/metallb
+  - proxy/sablier
+  # - proxy/flagger
 #! MAIL
   - mail/maildev
 #! SECURITY
