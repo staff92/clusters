@@ -975,6 +975,14 @@ for semaphore
 
 # TIPS 
 
+Check then delete old replicats sets 
+
+```bash
+kubectl get rs -A --no-headers | awk '$3==0 && $4==0 && $5==0 {print $1, $2}'
+
+kubectl get rs -A -o json | jq -r '.items[] | select(.spec.replicas==0 and .status.replicas==0) | "\(.metadata.namespace) \(.metadata.name)"' | while read ns name; do kubectl delete rs -n "$ns" "$name"; done
+```
+
 force synch (pvc, ingress ...)
 
 ```bash
@@ -1199,8 +1207,9 @@ helm install linkerd-control-plane \
 ## with flagger
 helm repo add linkerd https://helm.linkerd.io/stable
 helm install linkerd-crds linkerd/linkerd-crds -n linkerd --create-namespace
-# See https://linkerd.io/2/tasks/generate-certificates/ for how to generate the
-# certs referred below
+See https://linkerd.io/2/tasks/generate-certificates/ for how to generate the
+
+certs referred below
 helm install linkerd-control-plane linkerd/linkerd-control-plane \
   -n linkerd \
   --set-file identityTrustAnchorsPEM=ca.crt \
