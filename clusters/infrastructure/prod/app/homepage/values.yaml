@@ -308,7 +308,7 @@ config:
         columns: 3
       STACK:
         style: row
-        columns: 2
+        columns: 3
 
 
 # 🔥 WANT SAME STACK ? 🔥:
