@@ -109,6 +109,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
+      priority: 1000
       match: >-
         Host(`jellyfin.${CLUSTER_DOMAIN}`) &&
         Path(`/api-contact/api/contact`) &&
