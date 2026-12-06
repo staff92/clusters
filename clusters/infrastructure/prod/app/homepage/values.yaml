@@ -212,10 +212,10 @@ config:
             showStats: true
             description: "Authelia is an open-source authentication and authorization server"
       - Private: 
-        # - Awesome!:
-        #     href: https://github.com/staff92/clusters
-        #     icon: si-flux.svg
-        #     description: "This stack is full InfraAsCode with k0s & fluxCD ! Check the code :)"
+        - Awesome!:
+            href: https://github.com/staff92/clusters
+            icon: si-flux.svg
+            description: "This stack is full InfraAsCode with k0s & fluxCD ! Check the code :)"
       - Infrastructure:
         - Sablier:
             href: https://sablierapp.dev
