@@ -19,7 +19,7 @@
 #! HARDENING => collection 
 # - src: devsec.hardening.os_hardening
 - src: devsec.hardening.ssh_hardening
-# - src: geerlingguy.firewall
+- src: geerlingguy.firewall
 # - src: linux-system-roles.selinux
 #! PODS
 # - src: alvistack.podman
