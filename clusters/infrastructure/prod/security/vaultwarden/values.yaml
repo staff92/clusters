@@ -114,7 +114,7 @@ vaultwarden:
     enabled: true
     # -- SMTP hostname (required if SMTP is enabled)
     # host: "maildev-smtp.maildev"
-    host: "submission://${SMTP_HOST_RELAY}:${SMTP_PORT_RELAY}"
+    host: 'submission://${SMTP_HOST_RELAY}'
     # -- SMTP sender e-mail address (required if SMTP is enabled)
     from: "vault@${CLUSTER_DOMAIN}"
     # -- SMTP sender name
