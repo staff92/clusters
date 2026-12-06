@@ -116,7 +116,7 @@ vaultwarden:
     # host: "maildev-smtp.maildev"
     host: '${SMTP_HOST_RELAY}'
     # -- SMTP sender e-mail address (required if SMTP is enabled)
-    from: "vault@${CLUSTER_DOMAIN}"
+    from: "no-reply@${CLUSTER_DOMAIN}"
     # -- SMTP sender name
     fromName: "vault"
     # -- SMTP security @default starttls
