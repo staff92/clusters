@@ -116,7 +116,7 @@ vaultwarden:
     # host: "maildev-smtp.maildev"
     host: '${SMTP_HOST_RELAY}'
     # -- SMTP sender e-mail address (required if SMTP is enabled)
-    from: "Vaultwarden <noreply@${CLUSTER_DOMAIN}>"
+    from: "noreply@${CLUSTER_DOMAIN}"
     #from: "noreply@${CLUSTER_DOMAIN}"
     # -- SMTP sender name
     fromName: "Vaultwarden"
