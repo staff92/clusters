@@ -23,7 +23,11 @@ spec:
             - name: SMTP_HOST
               value: "${SMTP_HOST_RELAY}"
             - name: SMTP_PORT
-              value: ${SMTP_PORT_RELAY}
+              valueFrom:
+                secretKeyRef:
+                  name: nginx-mailer-secrets
+                  key: SMTP_PORT
+              # value: ${SMTP_PORT_RELAY}
             - name: SMTP_USER
               value: "${SMTP_USER_RELAY}"
             - name: SMTP_FROM
