@@ -23,7 +23,7 @@ spec:
             - name: SMTP_HOST
               value: "${SMTP_HOST_RELAY}"
             - name: SMTP_PORT
-              value: "${SMTP_PORT_RELAY}"
+              value: ${SMTP_PORT_RELAY}
             - name: SMTP_USER
               value: "${SMTP_USER_RELAY}"
             - name: SMTP_FROM
@@ -32,8 +32,6 @@ spec:
               value: "Jellyfin new contact"
             - name: CONTACT_EMAIL
               value: "${LDAP_USER1_EMAIL}"
-            # - name: CLOUDFLARE_TURNSTILE_SECRET_KEY
-            #   value: "${CAPTCHA_SECRET_KEY}"
             - name: SMTP_PASSWORD
               valueFrom:
                 secretKeyRef:
