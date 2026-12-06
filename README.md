@@ -1092,6 +1092,8 @@ cscli machines add blocklist-import --password 'XXXXX' -f -
 cscli machines add <login> --password '<password>' -f /dev/null 
 
 cscli lapi status
+
+cscli decisions add --ip X.X.X.X --type captcha --duration 10m --bypass-allowlist
 ```
 
 Ingress 
