@@ -111,7 +111,7 @@ spec:
     - kind: Rule
       priority: 1000
       match: >-
-        Host(`jellyfin.${CLUSTER_DOMAIN}`) &&
+        Host(`jelly.${CLUSTER_DOMAIN}`) &&
         Path(`/api-contact/api/contact`) &&
         Method(`POST`)
       middlewares:
