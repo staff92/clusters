@@ -119,7 +119,8 @@ spec:
       match: >-
         Host(`jelly.${CLUSTER_DOMAIN}`) &&
         Path(`/api-contact/api/contact`) &&
-        Method(`POST`)
+        Method(`POST`) &&
+        HeaderRegexp(`Content-Type`, `^application/json`)
       middlewares:
         - name: contact-ratelimit
         - name: contact-buffering
