@@ -144,7 +144,7 @@ metadata:
     gethomepage.dev/href: "https://atelier.${CLUSTER_DOMAIN}"
     gethomepage.dev/enabled: "true"
     gethomepage.dev/description: "Create Torrent Releases in just a few clicks!"
-    gethomepage.dev/group: Media
+    gethomepage.dev/group: Private
     gethomepage.dev/icon: "sh-jellyfin.png"
     #gethomepage.dev/app: autothrottle # optional, may be needed if app.kubernetes.io/name != ingress metadata.name
     gethomepage.dev/name: Catelier

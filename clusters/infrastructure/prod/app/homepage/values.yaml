@@ -43,7 +43,7 @@ ingress:
       gethomepage.dev/enabled: "true"
       gethomepage.dev/name: "Homepage"
       gethomepage.dev/description: "A modern, secure, highly customizable application dashboard."
-      gethomepage.dev/group: "Infrastructure"
+      gethomepage.dev/group: "Public"
       gethomepage.dev/icon: "homepage.png"
     ingressClassName: "traefik"
     hosts:
@@ -196,11 +196,27 @@ config:
             href: https://www.thalesgroup.com/fr
 
     - STACK:
-      - Media: 
-        - Awesome!:
-            href: https://github.com/staff92/clusters
-            icon: si-flux.svg
-            description: "This stack is full InfraAsCode with k0s & fluxCD ! Check the code :)"
+      - Public:
+        - Vault:
+            href: https://pwd.${CLUSTER_DOMAIN}
+            icon: vaultwarden.png
+            namespace: vault
+            app: vaultwarden
+            showStats: true
+            description: "An alternative server implementation of the Bitwarden Client API, written in Rust and compatible with official Bitwarden clients."
+        - Authelia:
+            href: https://auth.${CLUSTER_DOMAIN}
+            icon: authelia.png
+            namespace: authelia
+            app: authelia
+            showStats: true
+            description: "Authelia is an open-source authentication and authorization server"
+      - Private: 
+      # - Media: 
+        # - Awesome!:
+        #     href: https://github.com/staff92/clusters
+        #     icon: si-flux.svg
+        #     description: "This stack is full InfraAsCode with k0s & fluxCD ! Check the code :)"
       - Infrastructure:
         - Sablier:
             href: https://sablierapp.dev
@@ -216,20 +232,20 @@ config:
         #     app: traefik
         #     showStats: true
         #     description: "Traefik is an open-source Application Proxy and the core of the Traefik Hub Runtime Platform."
-        - Vault:
-            href: https://pwd.${CLUSTER_DOMAIN}
-            icon: vaultwarden.png
-            namespace: vault
-            app: vaultwarden
-            showStats: true
-            description: "An alternative server implementation of the Bitwarden Client API, written in Rust and compatible with official Bitwarden clients."
-        - Authelia:
-            href: https://auth.${CLUSTER_DOMAIN}
-            icon: authelia.png
-            namespace: authelia
-            app: authelia
-            showStats: true
-            description: "Authelia is an open-source authentication and authorization server"
+        # - Vault:
+        #     href: https://pwd.${CLUSTER_DOMAIN}
+        #     icon: vaultwarden.png
+        #     namespace: vault
+        #     app: vaultwarden
+        #     showStats: true
+        #     description: "An alternative server implementation of the Bitwarden Client API, written in Rust and compatible with official Bitwarden clients."
+        # - Authelia:
+        #     href: https://auth.${CLUSTER_DOMAIN}
+        #     icon: authelia.png
+        #     namespace: authelia
+        #     app: authelia
+        #     showStats: true
+        #     description: "Authelia is an open-source authentication and authorization server"
   widgets:
     - resources:
         # change backend to 'kubernetes' to use Kubernetes integration. Requires RBAC.
@@ -294,9 +310,11 @@ config:
       STACK:
         style: row
         columns: 2
-      🔥 WANT SAME STACK ? 🔥:
-        style: row
-        columns: 1
+
+
+# 🔥 WANT SAME STACK ? 🔥:
+#   style: row
+#   columns: 1
 
 # -- Main environment variables. Template enabled.
 # Syntax options:
