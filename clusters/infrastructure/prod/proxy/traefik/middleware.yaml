@@ -16,7 +16,7 @@ spec:
       captchaSiteKey: "${CAPTCHA_SITE_KEY}"
       captchaSecretKey: "${CAPTCHA_SECRET_KEY}"
       captchaGracePeriodSeconds: 1800
-      # captchaHTMLFilePath: /captcha.html
+      captchaHTMLFilePath: /plugins-storage/sources/gop-1310338065/src/github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin/captcha.html
 
 ---
 apiVersion: traefik.io/v1alpha1
