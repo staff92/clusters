@@ -36,11 +36,11 @@ imagePullSecrets: []
 
 ntfy:
   # -- Public base URL of the instance (e.g. https://ntfy.example.com)
-  baseUrl: "https://ntfy.example.com"
+  baseUrl: "https://ntfy.${CLUSTER_DOMAIN}"
   # -- Default access for unauthenticated users (read-write, read-only, write-only, deny-all)
   authDefaultAccess: "read-write"
   # -- Enable behind-proxy mode (trust X-Forwarded-For headers)
-  behindProxy: true
+  behindProxy: false
   # -- Enable Prometheus metrics endpoint at /metrics
   enableMetrics: false
   # -- Separate metrics listen address (e.g. :9090). Empty uses main port.
@@ -68,6 +68,10 @@ ntfy:
         secretKeyRef:
           name: ntfy-mail-secret
           key: mail-password
+    - name: NTFY_VISITOR_EMAIL_LIMIT_BURST
+      value: "5"
+    - name: NTFY_VISITOR_EMAIL_LIMIT_REPLENISH
+      value: "10m"
 
 # =============================================================================
 # Persistence
