@@ -14,8 +14,8 @@ resources:
   - proxy/metallb
   - proxy/sablier
   # - proxy/flagger
-#! MAIL
-  - mail/maildev
+# #! MAIL
+#   - mail/maildev
 #! SECURITY
   - security/ldap
   - security/authelia
