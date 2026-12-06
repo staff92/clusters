@@ -17,6 +17,13 @@ spec:
       containers:
         - name: nginx-mailer
           image: drumsergio/nginx-mailer:1.0.2
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+              add: ["NET_BIND_SERVICE", "CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE"]
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 80
           env:
@@ -27,7 +34,6 @@ spec:
                 secretKeyRef:
                   name: nginx-mailer-secrets
                   key: SMTP_PORT
-              # value: ${SMTP_PORT_RELAY}
             - name: SMTP_USER
               value: "${SMTP_USER_RELAY}"
             - name: SMTP_FROM
