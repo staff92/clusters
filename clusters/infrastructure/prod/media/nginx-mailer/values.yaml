@@ -23,7 +23,7 @@ spec:
             - name: SMTP_HOST
               value: "${SMTP_HOST_RELAY}"
             - name: SMTP_PORT
-              value: '${SMTP_PORT_RELAY}'
+              value: ${SMTP_PORT_RELAY}
             - name: SMTP_USER
               value: "${SMTP_USER_RELAY}"
             - name: SMTP_FROM
