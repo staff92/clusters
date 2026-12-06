@@ -64,9 +64,9 @@
 
 #! ROLES
   roles:
-    # - name: singleplatform-eng.users
-    # - name: linux-system-roles.sudo
-    # - name: devsec.hardening.ssh_hardening
+    - name: singleplatform-eng.users
+    - name: linux-system-roles.sudo
+    - name: devsec.hardening.ssh_hardening
     #! delete user like root
     # - name: devsec.hardening.os_hardening
     - name: geerlingguy.firewall

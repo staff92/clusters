@@ -1,0 +1,121 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-mailer
+  namespace: media
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-mailer
+  template:
+    metadata:
+      labels:
+        app: nginx-mailer
+    spec:
+      containers:
+        - name: nginx-mailer
+          image: drumsergio/nginx-mailer:1.0.2
+          ports:
+            - containerPort: 80
+          env:
+            - name: SMTP_HOST
+              value: "${SMTP_HOST_RELAY}"
+            - name: SMTP_PORT
+              value: "${SMTP_PORT_RELAY}"
+            - name: SMTP_USER
+              value: "${SMTP_USER_RELAY}"
+            - name: SMTP_FROM
+              value: "noreply@${CLUSTER_DOMAIN}"
+            - name: SMTP_FROM_NAME
+              value: "Jellyfin new contact"
+            - name: CONTACT_EMAIL
+              value: "${LDAP_USER1_EMAIL}"
+            # - name: CLOUDFLARE_TURNSTILE_SECRET_KEY
+            #   value: "${CAPTCHA_SECRET_KEY}"
+            - name: SMTP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: nginx-mailer-secrets
+                  key: SMTP_PASSWORD
+            - name: CLOUDFLARE_TURNSTILE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: nginx-mailer-secrets
+                  key: CLOUDFLARE_TURNSTILE_SECRET_KEY
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 3
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-mailer
+  namespace: media
+spec:
+  selector:
+    app: nginx-mailer
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: contact-ratelimit
+  namespace: media
+spec:
+  rateLimit:
+    average: 1
+    period: 1m
+    burst: 3
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: contact-buffering
+  namespace: media
+spec:
+  buffering:
+    maxRequestBodyBytes: 10240
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: contact-strip
+  namespace: media
+spec:
+  stripPrefix:
+    prefixes:
+      - /api-contact
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: contact
+  namespace: media
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: >-
+        Host(`jellyfin.${CLUSTER_DOMAIN}`) &&
+        Path(`/api-contact/api/contact`) &&
+        Method(`POST`)
+      middlewares:
+        - name: contact-ratelimit
+        - name: contact-buffering
+        - name: contact-strip
+      services:
+        - name: nginx-mailer
+          port: 80
+  tls: {}
