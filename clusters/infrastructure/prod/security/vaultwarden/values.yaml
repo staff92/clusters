@@ -113,18 +113,20 @@ vaultwarden:
     # -- Enable SMTP
     enabled: true
     # -- SMTP hostname (required if SMTP is enabled)
-    host: "maildev-smtp.maildev"
+    # host: "maildev-smtp.maildev"
+    host: "submission://${SMTP_HOST_RELAY}:${SMTP_PORT_RELAY}"
     # -- SMTP sender e-mail address (required if SMTP is enabled)
     from: "vault@${CLUSTER_DOMAIN}"
     # -- SMTP sender name
     fromName: "vault"
     # -- SMTP security @default starttls
     # @enum starttls;force_tls;off
-    security: 'off' # @schema enum: [starttls, force_tls, off]
+    #security: 'off' # @schema enum: [starttls, force_tls, off]
+    security: 'starttls'
     # -- SMTP port. Defaults: 465 for force_tls, 587 for starttls, 25 for off
-    port: "1025"
+    port: "587"
     # -- SMTP Authentication Mechanisms. Comma-separated: 'Plain', 'Login', 'Xoauth2'
-    authMechanism: Plain
+    authMechanism: Login
     # -- Hostname to be sent for SMTP HELO
     heloName: ""
     # -- SMTP timeout in seconds
@@ -134,11 +136,11 @@ vaultwarden:
     # -- Accept invalid certificates (DANGEROUS)
     invalidCertificate: false
     # -- SMTP username
-    user: "test"
-    # -- SMTP password (required if user is specified)
-    password: "test"
+    # user: "test"
+    # # -- SMTP password (required if user is specified)
+    # password: "test"
     # -- Use existing secret for SMTP. Keys: 'smtp-user' and 'smtp-password'
-    existingSecret: ""
+    existingSecret: "vaultwarden-secrets"
     #existingSecret: "vaultwarden-secrets"
     # -- Embed images as email attachments
     embedImages: true
