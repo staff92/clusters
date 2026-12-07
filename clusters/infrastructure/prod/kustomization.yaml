@@ -48,7 +48,7 @@ resources:
   - media/nginx-mailer
   # - media/metube
   # - media/wizarr
-  - media/sftpgo
+  # - media/sftpgo
   # - media/tracearr
   # - media/shelfmark
   # - media/vidbee
