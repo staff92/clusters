@@ -46,7 +46,7 @@ resources:
   - media/autothrottle
   - media/atelier
   - media/nginx-mailer
-  # - media/sftpgo
+  - media/sftpgo
   # - media/metube
   # - media/wizarr
   # - media/tracearr
