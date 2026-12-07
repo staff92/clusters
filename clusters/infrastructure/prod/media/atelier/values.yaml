@@ -145,7 +145,7 @@ metadata:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/description: "Create Torrent Releases in just a few clicks!"
     gethomepage.dev/group: Private
-    gethomepage.dev/icon: "sh-jellyfin.png"
+    gethomepage.dev/icon: "sh-webtorrent.png"
     #gethomepage.dev/app: autothrottle # optional, may be needed if app.kubernetes.io/name != ingress metadata.name
     gethomepage.dev/name: Catelier
     gethomepage.dev/pod-selector: "app=atelier411"
