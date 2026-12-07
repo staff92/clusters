@@ -29,7 +29,9 @@ data:
             {
               "name": "authelia",
               "order": 1,
-              "options": { "execute_sync": true }
+              "relation_options": {
+                "execute_sync": true
+              }
             }
           ]
         }
