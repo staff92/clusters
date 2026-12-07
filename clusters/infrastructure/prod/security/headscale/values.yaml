@@ -2,6 +2,13 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
+# 1. GET  /key                     → clé publique serveur
+# 2. POST /ts2021 (upgrade)        → canal Noise ouvert
+# 3. register (auth OIDC/authkey)  → IP tailnet attribuée
+# 4. map long-poll                 → pairs, ACL, DERP map, DNS
+# 5. STUN UDP 3478                 → endpoints publics découverts
+# 6. WireGuard UDP (direct ou DERP)→ tunnel de données
+
 replicaCount: 1
 
 image:
