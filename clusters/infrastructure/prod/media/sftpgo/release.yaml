@@ -12,17 +12,17 @@ spec:
     - kind: ConfigMap
       name: sftp-values
       valuesKey: values.yaml
-  postRenderers:
-    - kustomize:
-        patches:
-          - target:
-              kind: Deployment
-              name: sftp-sftpgo
-            patch: |
-              apiVersion: apps/v1
-              kind: Deployment
-              metadata:
-                name: sftp-sftpgo
-                labels:
-                  sablier.enable: "true"
-                  sablier.group: sftpgo
+  # postRenderers:
+  #   - kustomize:
+  #       patches:
+  #         - target:
+  #             kind: Deployment
+  #             name: sftp-sftpgo
+  #           patch: |
+  #             apiVersion: apps/v1
+  #             kind: Deployment
+  #             metadata:
+  #               name: sftp-sftpgo
+  #               labels:
+  #                 sablier.enable: "true"
+  #                 sablier.group: sftpgo
