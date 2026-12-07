@@ -301,7 +301,8 @@ service:
       port: 22
 
       # -- (int) SFTP node port (when applicable).
-      nodePort: 30022
+      nodePort: 
+      #30022
 
     ftp:
       # -- FTP service port.
