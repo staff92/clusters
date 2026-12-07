@@ -36,8 +36,8 @@ ingress:
   annotations:
     traefik.ingress.kubernetes.io/router.middlewares: traefik-vpn-whitelist-ip@kubernetescrd,traefik-sablier-headplane@kubernetescrd
     gethomepage.dev/enabled: "true"
-    gethomepage.dev/name: "Headscale"
-    gethomepage.dev/description: "Headscale aims to implement a self-hosted, open source alternative to the Tailscale control server."
+    gethomepage.dev/name: "Headplane"
+    gethomepage.dev/description: "Headplane is a feature-complete web UI for Headscale, allowing you to manage your nodes, networks, and ACLs with ease."
     gethomepage.dev/group: "Infrastructure"
     gethomepage.dev/icon: "sh-headplane.png"
     gethomepage.dev/pod-selector: "app.kubernetes.io/instance=headplane"
