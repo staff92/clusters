@@ -122,6 +122,8 @@ spec:
         Method(`POST`) &&
         HeaderRegexp(`Content-Type`, `^application/json`)
       middlewares:
+        - name: crowdsec-bouncer
+          namespace: traefik
         - name: contact-ratelimit
         - name: contact-buffering
         - name: contact-strip
