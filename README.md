@@ -855,26 +855,7 @@ Need to add pvc
 
 # SFTP
 
-Connect to webadmin UI with admin credentials then add the group **sftp_user** (depreciated => LDAP)
-
-Need first connection to create the user, then in admin panel Users > Actions > Edit then add : 
- - Public keys
- - /srv/sftpgo/sftpgo/data (to access full disk)
-
-Can now download or upload huge files with sftp/scp command port 30022 ( see nodePort of sftp)
-
-```
-scp -P 30022 -i ~/.ssh/key fichier.txt user@<IP>:/path/
-
-sftp -P 30022 -i ~/.ssh/key user@<IP>
-
-put fichier.txt /chemin/
-get /chemin/fichier.txt .
-ls
-cd /dossier
-```
-
-SSO enable OK, go on Event Manager on Admin panel 
+SSO enable OK, go on Event Manager on Admin panel because need to setup groupes 
 
 ```
 1/ Create Action :

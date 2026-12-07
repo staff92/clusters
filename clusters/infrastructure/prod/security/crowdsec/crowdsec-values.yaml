@@ -575,8 +575,8 @@ agent:
       podName: servarr-jellyfin-*
       program: jellyfin
       poll_without_inotify: true
-    - namespace: sftpgo
-      podName: sftpgo-*
+    - namespace: media
+      podName: sftp-sftpgo-*
       program: sftpgo
       poll_without_inotify: true
     #- namespace: "" #ingress-nginx
