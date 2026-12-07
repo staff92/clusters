@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sftpgo-loaddata
+  namespace: sftpgo
+data:
+  loaddata.json: |
+    {
+      "event_actions": [
+        {
+          "name": "authelia",
+          "type": 9,
+          "options": {
+            "idp_config": {
+              "mode": 1,
+              "template_user": "{\"username\":\"{{.Name}}\",\"status\":1,\"home_dir\":\"/srv/sftpgo/data/\",\"permissions\":{\"/\":[\"*\"]}}",
+              "template_admin": "{\"username\":\"{{.Name}}\",\"status\":1,\"permissions\":[\"*\"]}"
+            }
+          }
+        }
+      ],
+      "event_rules": [
+        {
+          "name": "authelia",
+          "status": 1,
+          "trigger": 6,
+          "conditions": {},
+          "actions": [
+            {
+              "name": "authelia",
+              "order": 1,
+              "options": { "execute_sync": true }
+            }
+          ]
+        }
+      ]
+    }

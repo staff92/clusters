@@ -91,7 +91,9 @@ volumes:
   - name: sftp-data
     persistentVolumeClaim:
       claimName: "servarr-jellyfin-media"
-
+  - name: loaddata
+    configMap:
+      name: sftpgo-loaddata
 
 # -- Additional [volume mounts](https://kubernetes.io/docs/tasks/configure-pod-container/configure-volume-storage/).
 # See the [API reference](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#volumes-1) for details.
@@ -100,6 +102,9 @@ volumeMounts:
   #   mountPath: /tmp
   - name: sftp-data
     mountPath: /srv/sftpgo/data/
+  - name: loaddata
+    mountPath: /etc/sftpgo/loaddata
+    readOnly: true
     #mountPath: /srv/sftpgo/data
 # -- Additional environment variables mounted from [secrets](https://kubernetes.io/docs/concepts/configuration/secret/#using-secrets-as-environment-variables) or [config maps](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#configure-all-key-value-pairs-in-a-configmap-as-container-environment-variables).
 # See the [API reference](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#environment-variables) for details.
@@ -141,6 +146,13 @@ envVars:
       secretKeyRef:
         name: sftp-credentials
         key: SFTPGO_DEFAULT_ADMIN_PASSWORD
+  # ! LOADDATA
+  - name: SFTPGO_LOADDATA_FROM
+    value: "/etc/sftpgo/loaddata/loaddata.json"
+  - name: SFTPGO_LOADDATA_MODE
+    value: "1"
+  - name: SFTPGO_LOADDATA_CLEAN
+    value: "false"
 #! LDAP
   # - name: SFTPGO_PLUGIN_AUTH_LDAP_URL
   #   value: ldap://lldap-ldap.lldap.svc.cluster.local:3890

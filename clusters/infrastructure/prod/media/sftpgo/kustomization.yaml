@@ -4,6 +4,7 @@ namespace: media
 resources:
   - secret.yaml
   # - pvc.yaml
+  - loaddata.yaml
   - repo.yaml
   - release.yaml
 configMapGenerator:
