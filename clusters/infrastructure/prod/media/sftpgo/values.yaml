@@ -359,7 +359,7 @@ ui:
       gethomepage.dev/enabled: "true"
       gethomepage.dev/name: "sftpgo"
       gethomepage.dev/description: "Full-featured and highly configurable event-driven file transfer solution."
-      gethomepage.dev/group: "Infrastructure"
+      gethomepage.dev/group: "Public"
       gethomepage.dev/icon: "sftpgo.png"
       gethomepage.dev/pod-selector: "app.kubernetes.io/name=sftpgo"
       # kubernetes.io/ingress.class: nginx
