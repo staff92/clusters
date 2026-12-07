@@ -9,7 +9,7 @@ data:
       "event_actions": [
         {
           "name": "authelia",
-          "type": 9,
+          "type": 13,
           "options": {
             "idp_config": {
               "mode": 1,
@@ -23,7 +23,7 @@ data:
         {
           "name": "authelia",
           "status": 1,
-          "trigger": 6,
+          "trigger": 7,
           "conditions": {},
           "actions": [
             {
