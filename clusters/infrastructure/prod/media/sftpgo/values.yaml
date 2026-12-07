@@ -85,9 +85,13 @@ config:
 volumes:
   # - name: plugin-volume
   #   emptyDir: {}
+  # - name: sftp-data
+  #   persistentVolumeClaim:
+  #     claimName: "sftp-data"
   - name: sftp-data
     persistentVolumeClaim:
-      claimName: "sftp-data"
+      claimName: "servarr-jellyfin-media"
+
 
 # -- Additional [volume mounts](https://kubernetes.io/docs/tasks/configure-pod-container/configure-volume-storage/).
 # See the [API reference](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#volumes-1) for details.
@@ -349,7 +353,8 @@ ui:
 
     # -- Annotations to be added to the ingress.
     annotations:
-      traefik.ingress.kubernetes.io/router.middlewares: traefik-crowdsec-bouncer-appsec@kubernetescrd,traefik-sablier-sftpgo@kubernetescrd
+      traefik.ingress.kubernetes.io/router.middlewares: traefik-crowdsec-bouncer-appsec@kubernetescrd
+      #,traefik-sablier-sftpgo@kubernetescrd
       #traefik.ingress.kubernetes.io/router.middlewares: authelia-chain-authelia-auth@kubernetescrd
       gethomepage.dev/enabled: "true"
       gethomepage.dev/name: "sftpgo"

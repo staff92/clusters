@@ -575,6 +575,10 @@ agent:
       podName: servarr-jellyfin-*
       program: jellyfin
       poll_without_inotify: true
+    - namespace: sftpgo
+      podName: sftpgo-*
+      program: sftpgo
+      poll_without_inotify: true
     #- namespace: "" #ingress-nginx
     # -- to select pod logs to process
     #  podName: "" #ingress-nginx-controller-*
@@ -656,7 +660,7 @@ agent:
   ## @param agent.env Environment variables passed to the crowdsecurity/crowdsec container
   env:
     - name: COLLECTIONS
-      value: "crowdsecurity/traefik LePresidente/authelia Dominic-Wagner/vaultwarden crowdsecurity/whitelist-good-actors LePresidente/jellyfin"
+      value: "crowdsecurity/traefik LePresidente/authelia Dominic-Wagner/vaultwarden crowdsecurity/whitelist-good-actors LePresidente/jellyfin Azlaroc/sftpgo"
       # crowdsecurity/k8s-audit
     # by default we configure the docker-logs parser to be able to parse docker logs in k8s
     # by default we disable local API on the agent pod
