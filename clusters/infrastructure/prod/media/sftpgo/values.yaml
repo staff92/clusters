@@ -116,7 +116,7 @@ envVars:
 # #! LOG
 #   - name: SFTPGO_LOG_LEVEL
 #     value: "debug"
-#! SSO
+  #! SSO
   - name: SFTPGO_HOOK__ENABLE_OIDC_UI
     value: "1"
   - name: SFTPGO_HTTPD__BINDINGS__0__OIDC__CLIENT_ID
@@ -138,14 +138,6 @@ envVars:
     value: "sftpgo_role"
   - name: SFTPGO_HTTPD__BINDINGS__0__OIDC__DEBUG
     value: "true"
-#! ADMIN
-  - name: SFTPGO_DEFAULT_ADMIN_USERNAME
-    value: "admin"
-  - name: SFTPGO_DEFAULT_ADMIN_PASSWORD
-    valueFrom:
-      secretKeyRef:
-        name: sftp-credentials
-        key: SFTPGO_DEFAULT_ADMIN_PASSWORD
   # ! LOADDATA
   - name: SFTPGO_LOADDATA_FROM
     value: "/etc/sftpgo/loaddata/loaddata.json"
@@ -174,10 +166,29 @@ envVars:
     value: "3"
   - name: SFTPGO_COMMON__DEFENDER__MAX_INCOMPLETE_CONNECTIONS
     value: "200"
-
-
-
-
+  #! PROXY 
+  - name: SFTPGO_HTTPD__BINDINGS__0__PROXY_ALLOWED
+    value: "10.0.0.0/24"
+  - name: SFTPGO_HTTPD__BINDINGS__0__CLIENT_IP_PROXY_HEADER
+    value: "X-Forwarded-For"
+  - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__ENABLED
+    value: "true"
+  - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__HTTPS_PROXY_HEADERS__0__KEY
+    value: "X-Forwarded-Proto"
+  - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__HTTPS_PROXY_HEADERS__0__VALUE
+    value: "https"
+  - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__STS_SECONDS
+    value: "31536000"
+  #! ADMIN
+  - name: SFTPGO_DEFAULT_ADMIN_USERNAME
+    value: "admin"
+  - name: SFTPGO_DEFAULT_ADMIN_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: sftp-credentials
+        key: SFTPGO_DEFAULT_ADMIN_PASSWORD
+  - name: SFTPGO_HTTPD__BINDINGS__0__ENABLE_WEB_ADMIN
+    value: "false"
 #! LDAP
   # - name: SFTPGO_PLUGIN_AUTH_LDAP_URL
   #   value: ldap://lldap-ldap.lldap.svc.cluster.local:3890
