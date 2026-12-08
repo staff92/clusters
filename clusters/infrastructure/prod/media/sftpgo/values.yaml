@@ -168,7 +168,7 @@ envVars:
     value: "200"
   #! PROXY 
   - name: SFTPGO_HTTPD__BINDINGS__0__PROXY_ALLOWED
-    value: "10.0.0.0/24"
+    value: "10.0.0.0/8"
   - name: SFTPGO_HTTPD__BINDINGS__0__CLIENT_IP_PROXY_HEADER
     value: "X-Forwarded-For"
   - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__ENABLED
