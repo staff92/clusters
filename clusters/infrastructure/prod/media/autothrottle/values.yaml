@@ -113,8 +113,8 @@ metadata:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/description: "Intelligently throttles download clients while a media server has active playback."
     gethomepage.dev/group: Private
-    gethomepage.dev/icon: "sh-amutorrent.png"
-    #gethomepage.dev/app: autothrottle # optional, may be needed if app.kubernetes.io/name != ingress metadata.name
+    gethomepage.dev/icon: "sh-webtorrent.png"
+    #gethomepage.dev/app: autothrottle # optional, may be needed if app.kubernetes.io/name != ingress metadata.name     #"sh-amutorrent.png"
     gethomepage.dev/name: throttle
     gethomepage.dev/pod-selector: "app=autothrottle"
 spec:
