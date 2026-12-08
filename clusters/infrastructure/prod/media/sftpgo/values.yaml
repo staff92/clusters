@@ -38,7 +38,7 @@ fullnameOverride: ""
 
 sftpd:
   # -- Enable SFTP service.
-  enabled: true
+  enabled: false
 
   # -- Container SFTP port. Set to 0 to disable the service. The 'enabled' flag may be removed in the future in favor of this setting.
   port: 2022
@@ -395,14 +395,14 @@ service:
 
 # -- Additional services exposing servers (SFTP, FTP, WebDAV, HTTP) individually.
 # The schema matches the one under the `service` key. Additional services need at least one port.
-services: 
-  public:
-    annotations: {}
-    type: NodePort
-    ports:
-      sftp: # Only SFTP will be exposed
-        port: 22
-        nodePort: 30022
+services: {}
+  # public:
+  #   annotations: {}
+  #   type: NodePort
+  #   ports:
+  #     sftp: # Only SFTP will be exposed
+  #       port: 22
+  #       nodePort: 30022
 
 # -- Additional ports to expose in the deployment and service.
 additionalPorts: {}
