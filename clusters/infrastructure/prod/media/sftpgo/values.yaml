@@ -153,6 +153,31 @@ envVars:
     value: "1"
   - name: SFTPGO_LOADDATA_CLEAN
     value: "false"
+  # ! DEFENDER
+  - name: SFTPGO_COMMON__DEFENDER__ENABLED
+    value: "true"
+  - name: SFTPGO_COMMON__DEFENDER__BAN_TIME
+    value: "30"
+  - name: SFTPGO_COMMON__DEFENDER__BAN_TIME_INCREMENT
+    value: "50"
+  - name: SFTPGO_COMMON__DEFENDER__THRESHOLD
+    value: "8"
+  - name: SFTPGO_COMMON__DEFENDER__OBSERVATION_TIME
+    value: "15"
+  - name: SFTPGO_COMMON__DEFENDER__SCORE_VALID
+    value: "0"
+  - name: SFTPGO_COMMON__DEFENDER__SCORE_INVALID
+    value: "3"
+  - name: SFTPGO_COMMON__DEFENDER__SCORE_NO_AUTH
+    value: "0"
+  - name: SFTPGO_COMMON__DEFENDER__SCORE_LIMIT_EXCEEDED
+    value: "3"
+  - name: SFTPGO_COMMON__DEFENDER__MAX_INCOMPLETE_CONNECTIONS
+    value: "200"
+
+
+
+
 #! LDAP
   # - name: SFTPGO_PLUGIN_AUTH_LDAP_URL
   #   value: ldap://lldap-ldap.lldap.svc.cluster.local:3890
