@@ -44,7 +44,7 @@ resources:
 #! MEDIA
   - media/servarr
   - media/autothrottle
-  - media/atelier
+  # - media/atelier
   - media/nginx-mailer
   - media/sftpgo
   # - media/metube
