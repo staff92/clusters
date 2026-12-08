@@ -142,7 +142,7 @@ envVars:
   - name: SFTPGO_LOADDATA_FROM
     value: "/etc/sftpgo/loaddata/loaddata.json"
   - name: SFTPGO_LOADDATA_MODE
-    value: "1"
+    value: "0"
   - name: SFTPGO_LOADDATA_CLEAN
     value: "false"
   # ! DEFENDER
