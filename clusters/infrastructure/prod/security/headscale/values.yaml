@@ -77,7 +77,7 @@ headscale:
   # ref: https://headscale.net/stable/ref/dns/
   dns:
     magic_dns: true
-    override_local_dns: true
+    override_local_dns: false
 
     nameservers:
       global:
