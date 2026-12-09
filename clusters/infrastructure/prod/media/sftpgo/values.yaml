@@ -423,7 +423,7 @@ ui:
 
     # -- Annotations to be added to the ingress.
     annotations:
-      traefik.ingress.kubernetes.io/router.middlewares: traefik-crowdsec-bouncer@kubernetescrd
+      #traefik.ingress.kubernetes.io/router.middlewares: traefik-crowdsec-bouncer@kubernetescrd
       #,traefik-sablier-sftpgo@kubernetescrd
       #traefik.ingress.kubernetes.io/router.middlewares: authelia-chain-authelia-auth@kubernetescrd
       gethomepage.dev/enabled: "true"
