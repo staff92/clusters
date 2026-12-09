@@ -117,8 +117,8 @@ envVars:
 #   - name: SFTPGO_LOG_LEVEL
 #     value: "debug"
   #! API
-  - name: SFTPGO_HTTPD__BINDINGS__0__ENABLE_REST_API
-    value: "false"
+  # - name: SFTPGO_HTTPD__BINDINGS__0__ENABLE_REST_API
+  #   value: "false"
   #! SSO
   - name: SFTPGO_HOOK__ENABLE_OIDC_UI
     value: "1"
