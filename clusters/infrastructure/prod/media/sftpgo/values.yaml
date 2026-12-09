@@ -148,40 +148,40 @@ envVars:
     value: "0"
   - name: SFTPGO_LOADDATA_CLEAN
     value: "false"
-  # ! DEFENDER
-  - name: SFTPGO_COMMON__DEFENDER__ENABLED
-    value: "true"
-  - name: SFTPGO_COMMON__DEFENDER__BAN_TIME
-    value: "30"
-  - name: SFTPGO_COMMON__DEFENDER__BAN_TIME_INCREMENT
-    value: "50"
-  - name: SFTPGO_COMMON__DEFENDER__THRESHOLD
-    value: "8"
-  - name: SFTPGO_COMMON__DEFENDER__OBSERVATION_TIME
-    value: "15"
-  - name: SFTPGO_COMMON__DEFENDER__SCORE_VALID
-    value: "0"
-  - name: SFTPGO_COMMON__DEFENDER__SCORE_INVALID
-    value: "3"
-  - name: SFTPGO_COMMON__DEFENDER__SCORE_NO_AUTH
-    value: "0"
-  - name: SFTPGO_COMMON__DEFENDER__SCORE_LIMIT_EXCEEDED
-    value: "3"
-  - name: SFTPGO_COMMON__DEFENDER__MAX_INCOMPLETE_CONNECTIONS
-    value: "200"
-  #! PROXY 
-  - name: SFTPGO_HTTPD__BINDINGS__0__PROXY_ALLOWED
-    value: "10.0.0.0/8"
-  - name: SFTPGO_HTTPD__BINDINGS__0__CLIENT_IP_PROXY_HEADER
-    value: "X-Forwarded-For"
-  - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__ENABLED
-    value: "true"
-  - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__HTTPS_PROXY_HEADERS__0__KEY
-    value: "X-Forwarded-Proto"
-  - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__HTTPS_PROXY_HEADERS__0__VALUE
-    value: "https"
-  - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__STS_SECONDS
-    value: "31536000"
+  # # ! DEFENDER
+  # - name: SFTPGO_COMMON__DEFENDER__ENABLED
+  #   value: "true"
+  # - name: SFTPGO_COMMON__DEFENDER__BAN_TIME
+  #   value: "30"
+  # - name: SFTPGO_COMMON__DEFENDER__BAN_TIME_INCREMENT
+  #   value: "50"
+  # - name: SFTPGO_COMMON__DEFENDER__THRESHOLD
+  #   value: "8"
+  # - name: SFTPGO_COMMON__DEFENDER__OBSERVATION_TIME
+  #   value: "15"
+  # - name: SFTPGO_COMMON__DEFENDER__SCORE_VALID
+  #   value: "0"
+  # - name: SFTPGO_COMMON__DEFENDER__SCORE_INVALID
+  #   value: "3"
+  # - name: SFTPGO_COMMON__DEFENDER__SCORE_NO_AUTH
+  #   value: "0"
+  # - name: SFTPGO_COMMON__DEFENDER__SCORE_LIMIT_EXCEEDED
+  #   value: "3"
+  # - name: SFTPGO_COMMON__DEFENDER__MAX_INCOMPLETE_CONNECTIONS
+  #   value: "200"
+  # #! PROXY 
+  # - name: SFTPGO_HTTPD__BINDINGS__0__PROXY_ALLOWED
+  #   value: "10.0.0.0/8"
+  # - name: SFTPGO_HTTPD__BINDINGS__0__CLIENT_IP_PROXY_HEADER
+  #   value: "X-Forwarded-For"
+  # - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__ENABLED
+  #   value: "true"
+  # - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__HTTPS_PROXY_HEADERS__0__KEY
+  #   value: "X-Forwarded-Proto"
+  # - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__HTTPS_PROXY_HEADERS__0__VALUE
+  #   value: "https"
+  # - name: SFTPGO_HTTPD__BINDINGS__0__SECURITY__STS_SECONDS
+  #   value: "31536000"
   #! ADMIN
   - name: SFTPGO_DEFAULT_ADMIN_USERNAME
     value: "admin"
