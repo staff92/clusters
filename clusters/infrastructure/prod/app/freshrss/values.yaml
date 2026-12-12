@@ -103,7 +103,7 @@ workload:
                 s|^    'username' => .*|    'username' => '$${SMTP_USER}',|
                 s|^    'password' => .*|    'password' => '$${SMTP_PASS}',|
                 s|^    'secure' => .*|    'secure' => 'tls',|
-                s|^    'from' => .*|    'from' => 'noreply@$${CLUSTER_DOMAIN}',|
+                s|^    'from' => .*|    'from' => 'noreply@${CLUSTER_DOMAIN}',|
               }" "$CFG"
 
               sed -i "s|^  'force_email_validation' => .*||" "$CFG"
