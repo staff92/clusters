@@ -88,32 +88,60 @@ workload:
             - |
               CFG=/config/www/freshrss/data/config.php
               if [ ! -f "$CFG" ]; then
-                echo "config.php not found (FreshRSS not installed), nothing to do"
+                echo "config.php not found, nothing to do"
                 exit 0
               fi
-              # remove old one
-              sed -i "/\/\/ SMTP-BEGIN/,/\/\/ SMTP-END/d" "$CFG"
-              # add new one after 'return array('
-              cat > /tmp/smtp.txt <<EOF
-                // SMTP-BEGIN
-                'force_email_validation' => true,
-                'mailer' => 'smtp',
-                'smtp' => array(
-                  'hostname' => '$${SMTP_HOST}',
-                  'host' => '$${SMTP_HOST}',
-                  'port' => '$${SMTP_PORT}',
-                  'auth' => true,
-                  'auth_type' => '',
-                  'username' => '$${SMTP_USER}',
-                  'password' => '$${SMTP_PASS}',
-                  'secure' => 'tls',
-                  'auto_tls' => true,
-                  'from' => 'noreply@${CLUSTER_DOMAIN}',
-                ),
-                // SMTP-END
-              EOF
-              sed -i "/^return array(/r /tmp/smtp.txt" "$CFG"
-              echo "SMTP injected"
+
+              sed -i "s|^  'mailer' => .*|  'mailer' => 'smtp',|" "$CFG"
+
+              # on limite les remplacements au bloc 'smtp' => array (...)
+              sed -i "/^  'smtp' =>/,/^  ),/{
+                s|^    'hostname' => .*|    'hostname' => '$${SMTP_HOST}',|
+                s|^    'host' => .*|    'host' => '$${SMTP_HOST}',|
+                s|^    'port' => .*|    'port' => $${SMTP_PORT},|
+                s|^    'auth' => .*|    'auth' => true,|
+                s|^    'username' => .*|    'username' => '$${SMTP_USER}',|
+                s|^    'password' => .*|    'password' => '$${SMTP_PASS}',|
+                s|^    'secure' => .*|    'secure' => '$${SMTP_SECURE}',|
+                s|^    'from' => .*|    'from' => '$${SMTP_FROM}',|
+              }" "$CFG"
+
+              sed -i "s|^  'force_email_validation' => .*||" "$CFG"
+              grep -q "force_email_validation" "$CFG" || \
+                sed -i "s|^  'mailer' => 'smtp',|  'force_email_validation' => true,\n  'mailer' => 'smtp',|" "$CFG"
+
+              echo "SMTP configured"
+
+          # args:
+          #   - |
+          #     CFG=/config/www/freshrss/data/config.php
+          #     if [ ! -f "$CFG" ]; then
+          #       echo "config.php not found (FreshRSS not installed), nothing to do"
+          #       exit 0
+          #     fi
+          #     # remove old one
+          #     sed -i "/\/\/ SMTP-BEGIN/,/\/\/ SMTP-END/d" "$CFG"
+          #     # add new one after 'return array('
+          #     cat > /tmp/smtp.txt <<EOF
+          #       // SMTP-BEGIN
+          #       'force_email_validation' => true,
+          #       'mailer' => 'smtp',
+          #       'smtp' => array(
+          #         'hostname' => '$${SMTP_HOST}',
+          #         'host' => '$${SMTP_HOST}',
+          #         'port' => '$${SMTP_PORT}',
+          #         'auth' => true,
+          #         'auth_type' => '',
+          #         'username' => '$${SMTP_USER}',
+          #         'password' => '$${SMTP_PASS}',
+          #         'secure' => 'tls',
+          #         'auto_tls' => true,
+          #         'from' => 'noreply@${CLUSTER_DOMAIN}',
+          #       ),
+          #       // SMTP-END
+          #     EOF
+          #     sed -i "/^return array(/r /tmp/smtp.txt" "$CFG"
+          #     echo "SMTP injected"
 
 
 # -- Configure the ingresses for the chart here.
