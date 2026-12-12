@@ -59,9 +59,30 @@ workload:
           enabled: true
           type: init
           imageSelector: alpineImage   # ou image: { repository: alpine, tag: "3" }
-          envFrom:
-            - secretRef:
+          env:
+            SMTP_HOST:
+              secretKeyRef:
                 name: freshrss-credentials
+                key: SMTP_HOST
+                expandObjectName: false
+            SMTP_PORT:
+              secretKeyRef:
+                name: freshrss-credentials
+                key: SMTP_PORT
+                expandObjectName: false
+            SMTP_USER:
+              secretKeyRef:
+                name: freshrss-credentials
+                key: SMTP_USER
+                expandObjectName: false
+            SMTP_PASS:
+              secretKeyRef:
+                name: freshrss-credentials
+                key: SMTP_PASS
+                expandObjectName: false
+          # envFrom:
+          #   - secretRef:
+          #       name: freshrss-credentials
           command: ["/bin/sh", "-c"]
           args:
             - |
