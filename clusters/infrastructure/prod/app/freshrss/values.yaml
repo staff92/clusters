@@ -22,6 +22,12 @@ persistence:
     mountPath: /config
     storageClass: openebs-hostpath
     size: 800Mi
+    targetSelector:
+      main:
+        main:
+          mountPath: /config
+        smtp-config:
+          mountPath: /config
 
 workload:
   main:
@@ -48,7 +54,45 @@ workload:
                   name: freshrss-credentials
                   key: OIDC_CLIENT_SECRET
                   expandObjectName: false
-
+      initContainers:
+        smtp-config:
+          enabled: true
+          type: init
+          imageSelector: alpineImage   # ou image: { repository: alpine, tag: "3" }
+          envFrom:
+            - secretRef:
+                name: freshrss-credentials
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              CFG=/config/www/freshrss/data/config.php
+              if [ ! -f "$CFG" ]; then
+                echo "config.php not found (FreshRSS not installed), nothing to do"
+                exit 0
+              fi
+              # remove old one
+              sed -i "/\/\/ SMTP-BEGIN/,/\/\/ SMTP-END/d" "$CFG"
+              # add new one after 'return array('
+              cat > /tmp/smtp.txt <<EOF
+                // SMTP-BEGIN
+                'force_email_validation' => true,
+                'mailer' => 'smtp',
+                'smtp' => array(
+                  'hostname' => '${SMTP_HOST}',
+                  'host' => '${SMTP_HOST}',
+                  'port' => ${SMTP_PORT},
+                  'auth' => true,
+                  'auth_type' => '',
+                  'username' => '${SMTP_USER}',
+                  'password' => '${SMTP_PASS}',
+                  'secure' => 'tls',
+                  'auto_tls' => true,
+                  'from' => 'noreply@${CLUSTER_DOMAIN}',
+                ),
+                // SMTP-END
+              EOF
+              sed -i "/^return array(/r /tmp/smtp.txt" "$CFG"
+              echo "SMTP injected"
 
 
 # -- Configure the ingresses for the chart here.
@@ -57,7 +101,7 @@ workload:
 ingress:
   main:
     # -- Enables or disables the ingress
-    enabled: false
+    enabled: true
     # -- Make this the primary ingress (used in probes, notes, etc...).
     # If there is more than 1 ingress, make sure that only 1 ingress is marked as primary.
     primary: true
@@ -117,9 +161,12 @@ ingress:
         # Ensures tls annotation is set
         forceTLS: true
         middlewares: 
-          - name: vpn-whitelist-ip
-            namespace: traefik
+          - name: forwardauth-authelia
+            namespace: authelia
             expandObjectName: false
+          # - name: vpn-whitelist-ip
+          #   namespace: traefik
+          #   expandObjectName: false
           # - name: 'sablier-metube'
           #   namespace: 'traefik'
           #   expandObjectName: false
