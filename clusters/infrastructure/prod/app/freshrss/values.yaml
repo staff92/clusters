@@ -29,6 +29,7 @@ workload:
       containers:
         main:
           env:
+            TRUSTED_PROXY: "10.244.0.0/16"
             OIDC_ENABLED: '1'
             OIDC_PROVIDER_METADATA_URL: 'https://auth.${CLUSTER_DOMAIN}/.well-known/openid-configuration'
             OIDC_CLIENT_ID: 'freshrss'
