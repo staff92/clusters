@@ -35,7 +35,6 @@ resources:
   # - monitoring/maintenant
   - monitoring/kubenav
   - monitoring/ntfy
-  # - monitoring/freshrss
   #- monitoring/portabase
   # - monitoring/portabase-agent
   # - monitoring/kopiur
@@ -74,3 +73,4 @@ resources:
   # - app/stirling-pdf
   # - app/convertx
   # - app/whoami
+  - app/freshrss

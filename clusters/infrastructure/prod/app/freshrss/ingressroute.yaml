@@ -8,7 +8,7 @@ metadata:
     gethomepage.dev/href: "https://freshrss.${CLUSTER_DOMAIN}"
     gethomepage.dev/enabled: "true"
     gethomepage.dev/description: "FreshRSS is a self-hosted RSS and Atom feed aggregator."
-    gethomepage.dev/group: Media
+    gethomepage.dev/group: Public
     gethomepage.dev/icon: "sh-freshrss.png"
     gethomepage.dev/name: freshrss
     gethomepage.dev/pod-selector: "app.kubernetes.io/name=freshrss"

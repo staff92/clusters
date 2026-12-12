@@ -148,7 +148,7 @@ ingress:
         # Default: chart description
         description: "FreshRSS is a self-hosted RSS and Atom feed aggregator."
         # Default: no group
-        group: "Media"
+        group: "Public"
         # Default: chart icon
         # icon: ""
         widget:
