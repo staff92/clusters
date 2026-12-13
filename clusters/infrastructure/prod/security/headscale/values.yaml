@@ -51,7 +51,7 @@ headscale:
       enabled: true
       method: 'S256'
     allowed_groups: 
-      - jelly_admin
+      - vpn_user
 
   derp:
     urls:

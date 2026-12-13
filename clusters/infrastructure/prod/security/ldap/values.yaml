@@ -324,14 +324,12 @@ bootstrap:
     - gitea_user
     - gitea_admin
     - vpn_user
-    - vpn_admin
     - crowdsec_admin
     - crowdsec_user
-    - sftp_user
     - test_group
     - sftpgo_admin
     - sftpgo_manager
-    - kubeshark-admin
+    # - kubeshark-admin
     # - lldap_admin
     # - lldap_password_manager
     
@@ -356,12 +354,8 @@ bootstrap:
         - jelly_admin
         - lldap_admin
         - lldap_password_manager
-        - gitea_user
-        - gitea_admin
         - vpn_user
-        - vpn_admin
         - crowdsec_admin
-        - kubeshark-admin
     - id: "${LDAP_USER2_ID}"
       email: "${LDAP_USER2_EMAIL}"
       passwordSecret: 
@@ -397,8 +391,7 @@ bootstrap:
       lastName: "${LDAP_USER4_LASTNAME}"
       gravatar_avatar: "false"
       weserv_avatar: "false"
-      groups:
-        - jelly_admin
+      groups: []
     - id: "${LDAP_USER12_ID}"
       email: "${LDAP_USER12_EMAIL}"
       passwordSecret: 

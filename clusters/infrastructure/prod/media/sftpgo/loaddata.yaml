@@ -13,7 +13,7 @@ data:
           "options": {
             "idp_config": {
               "mode": 1,
-              "template_user": "{\"username\":\"{{.Name}}\",\"status\":1,\"home_dir\":\"/srv/sftpgo/data/\",\"permissions\":{\"/\":[\"*\"]}}",
+              "template_user": "{\"username\":\"{{.Name}}\",\"status\":1,\"home_dir\":\"/srv/sftpgo/data/\",\"permissions\":{\"/\":[\"list\",\"download\",\"upload\",\"create_dirs\"]}}",
               "template_admin": "{\"username\":\"{{.Name}}\",\"status\":1,\"permissions\":[\"*\"]}"
             }
           }

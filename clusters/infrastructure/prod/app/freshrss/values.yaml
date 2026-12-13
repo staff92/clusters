@@ -113,6 +113,21 @@ workload:
       #         echo "SMTP configured"
 
 
+
+#! Extension with init container
+
+# EXT=/config/www/freshrss/extensions
+# mkdir -p "$EXT"
+# if [ ! -d "$EXT/xExtension-ntfy" ]; then
+#   mkdir -p /tmp/ntfy
+#   wget -qO- https://github.com/pe1uca/xExtension-ntfy/archive/refs/heads/main.tar.gz \
+#     | tar -xz -C /tmp/ntfy --strip-components=1
+#   mkdir -p "$EXT/xExtension-ntfy"
+#   cp -r /tmp/ntfy/. "$EXT/xExtension-ntfy/"
+#   rm -rf /tmp/ntfy
+# fi
+# chown -R 911:911 "$EXT" 2>/dev/null || true
+
 # -- Configure the ingresses for the chart here.
 # Additional ingresses can be added by adding a dictionary key similar to the 'main' ingress.
 # @default -- See below
