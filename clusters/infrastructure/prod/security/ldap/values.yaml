@@ -318,7 +318,7 @@ externalMariadb:
 bootstrap:
   enabled: true
   # -- Remove redundant users and groups which are not in the config below
-  cleanup: true
+  cleanup: false
   groups:
     - jelly_admin
     - gitea_user
