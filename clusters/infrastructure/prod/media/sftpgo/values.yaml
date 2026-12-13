@@ -147,7 +147,7 @@ envVars:
   - name: SFTPGO_LOADDATA_MODE
     value: "0"
   - name: SFTPGO_LOADDATA_CLEAN
-    value: "false"
+    value: "0"
   # ! DEFENDER
   - name: SFTPGO_COMMON__DEFENDER__ENABLED
     value: "true"
