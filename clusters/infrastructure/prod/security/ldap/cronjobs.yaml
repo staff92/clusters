@@ -18,9 +18,12 @@ spec:
           containers:
             - name: sync
               image: alpine:3.20
-              # envFrom:
-              #   - secretRef:
-              #       name: seerr-email-sync
+              envFrom:
+                - name: LLDAP_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: lldap-credentials      
+                      key: ldapUserPass 
               env:
                 - name: SEERR_URL
                   value: http://servarr-seerr.media.svc.cluster.local:5055
@@ -28,11 +31,6 @@ spec:
                   value: http://lldap-http.lldap.svc.cluster.local:17170
                 - name: LLDAP_USER
                   value: "admin"
-                - name: LLDAP_PASSWORD
-                  valueFrom:
-                    secretKeyRef:
-                      name: lldap-credentials      
-                      key: ldapUserPass 
                 # - SEERR_API_KEY
               command:
                 - /bin/sh
