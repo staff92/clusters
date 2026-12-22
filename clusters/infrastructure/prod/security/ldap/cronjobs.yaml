@@ -18,9 +18,9 @@ spec:
           containers:
             - name: sync
               image: alpine:3.20
-              envFrom:
-                - secretRef:
-                    name: seerr-email-sync
+              # envFrom:
+              #   - secretRef:
+              #       name: seerr-email-sync
               env:
                 - name: SEERR_URL
                   value: http://servarr-seerr.media.svc.cluster.local:5055
