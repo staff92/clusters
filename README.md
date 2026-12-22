@@ -368,13 +368,15 @@ juicefs gc --delete --compact redis://redis.kube-system.svc.cluster.local:6379/1
 juicefs summary /tmp/test
 ```
 
-Increase the size 
+Increase the size (don't forget to change juicefs-sc and servarr-jellyfin-media)
 
 ```
 juicefs config redis://redis.kube-system.svc.cluster.local:6379/1 --capacity 2048
 
+# need to be in git
 kubectl patch sc juicefs-sc -p '{"allowVolumeExpansion": true}'
 kubectl patch pvc servarr-jellyfin-media -p '{"spec":{"resources":{"requests":{"storage":"2Ti"}}}}'
+
 kubectl patch pv pvc-5dbab55f-fe3d-41c1-9d92-a17140076197 -p '{"spec":{"capacity":{"storage":"2Ti"}}}'
 
 juicefs quota list redis://redis.kube-system.svc.cluster.local:6379/1 
