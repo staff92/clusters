@@ -25,6 +25,10 @@ spec:
                   value: http://lldap-http.lldap.svc.cluster.local:17170
                 - name: LLDAP_USER
                   value: "admin"
+                - name: SEERR_API_KEY
+                  value: "${SEERR_API_KEY}"
+                - name: LLDAP_PASSWORD
+                  value: "${LLDAP_PASSWORD}"
                 # - name: LLDAP_PASSWORD
                 #   valueFrom:
                 #     secretKeyRef:
