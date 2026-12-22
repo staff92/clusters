@@ -28,8 +28,13 @@ spec:
                 - name: LLDAP_PASSWORD
                   valueFrom:
                     secretKeyRef:
-                      name: lldap-credentials      
+                      name: lldap-credentials
                       key: ldapUserPass
+                # - name: SEERR_API_KEY
+                #   valueFrom:
+                #     secretKeyRef:
+                #       name: seerr-api-key   
+                #       key: apiKey          
               command:
                 - /bin/sh
                 - -c
@@ -43,16 +48,17 @@ spec:
                   log "LLDAP_URL=$LLDAP_URL"
                   log "LLDAP_USER=$LLDAP_USER"
                   [ -n "${SEERR_API_KEY:-}" ] && log "SEERR_API_KEY présent (${#SEERR_API_KEY} caractères)" || die "SEERR_API_KEY vide"
-                  [ -n "${LLDAP_PASSWORD:-}" ] && log "LLDAP_PASSWORD présent" || die "LLDAP_PASSWORD vide"
+                  [ -n "${LLDAP_PASSWORD:-}" ] && log "LLDAP_PASSWORD présent (${#LLDAP_PASSWORD} caractères)" || die "LLDAP_PASSWORD vide"
 
                   log "Installation de curl et jq..."
                   apk add --no-cache curl jq >/dev/null 2>&1 || die "apk add a échoué (pas d'accès réseau ?)"
 
                   # ---------- 1. LLDAP login ----------
                   log "--- Étape 1: login LLDAP ---"
-                  code=$(curl -s -o /tmp/login.json -w '%{http_code}' -X POST "$LLDAP_URL/auth/simple/login" \
+                  payload=$(jq -n --arg u "$LLDAP_USER" --arg p "$LLDAP_PASSWORD" '{username:$u,password:$p}')
+                  code=$(curl -sS -m 15 -o /tmp/login.json -w '%{http_code}' -X POST "$LLDAP_URL/auth/simple/login" \
                     -H "Content-Type: application/json" \
-                    -d "{\"username\":\"$LLDAP_USER\",\"password\":\"$LLDAP_PASSWORD\"}")
+                    -d "$payload")
                   log "HTTP $code"
                   if [ "$code" != "200" ]; then
                     log "Réponse: $(cat /tmp/login.json)"
@@ -64,7 +70,7 @@ spec:
 
                   # ---------- 2. LLDAP users ----------
                   log "--- Étape 2: liste des utilisateurs LLDAP ---"
-                  code=$(curl -s -o /tmp/ldap.json -w '%{http_code}' -X POST "$LLDAP_URL/api/graphql" \
+                  code=$(curl -sS -m 15 -o /tmp/ldap.json -w '%{http_code}' -X POST "$LLDAP_URL/api/graphql" \
                     -H "Authorization: Bearer $TOKEN" \
                     -H "Content-Type: application/json" \
                     -d '{"query":"{ users { id email } }"}')
@@ -119,10 +125,11 @@ spec:
                       same=$((same+1)); continue
                     fi
                     log "MAJ $name (id=$sid): '${current:-<vide>}' -> $mail"
+                    body=$(jq -n --arg e "$mail" --arg u "$name" '{email:$e,username:$u}')
                     code=$(curl -sS -m 15 -o /tmp/upd.json -w '%{http_code}' -X POST \
                       -H "X-Api-Key: $SEERR_API_KEY" \
                       -H "Content-Type: application/json" \
-                      -d "{\"email\":\"$mail\",\"username\":\"$name\"}" \
+                      -d "$body" \
                       "$SEERR_URL/api/v1/user/$sid/settings/main")
                     log "  HTTP $code - $(head -c 300 /tmp/upd.json)"
                     case "$code" in
@@ -133,8 +140,6 @@ spec:
 
                   log "=== Terminé: $ok mis à jour, $same déjà à jour, $skip ignorés, $fail échecs ==="
                   [ "$fail" -eq 0 ] || exit 1
-
-
 
 # apiVersion: batch/v1
 # kind: CronJob
