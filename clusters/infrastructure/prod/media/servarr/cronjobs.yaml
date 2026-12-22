@@ -3,7 +3,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: seerr-email-sync
-  namespace: media
+  namespace: lldap
 spec:
   schedule: "*/30 */2 * * *"
   concurrencyPolicy: Forbid
@@ -28,8 +28,12 @@ spec:
                   value: http://lldap-http.lldap.svc.cluster.local:17170
                 - name: LLDAP_USER
                   value: "admin"
+                - name: LLDAP_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: lldap-credentials      
+                      key: ldapUserPass 
                 # - SEERR_API_KEY
-                # - LLDAP_PASSWORD
               command:
                 - /bin/sh
                 - -c
