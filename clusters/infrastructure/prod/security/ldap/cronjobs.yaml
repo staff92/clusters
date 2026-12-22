@@ -5,7 +5,7 @@ metadata:
   name: seerr-email-sync
   namespace: lldap
 spec:
-  schedule: "*/30 */2 * * *"
+  schedule: "*/30 * * * *"
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 3
@@ -25,121 +25,120 @@ spec:
                   value: http://lldap-http.lldap.svc.cluster.local:17170
                 - name: LLDAP_USER
                   value: "admin"
-                - name: LLDAP_PASSWORD
-                  valueFrom:
-                    secretKeyRef:
-                      name: lldap-credentials
-                      key: ldapUserPass
+                # - name: LLDAP_PASSWORD
+                #   valueFrom:
+                #     secretKeyRef:
+                #       name: lldap-credentials
+                #       key: ldapUserPass
                 # - name: SEERR_API_KEY
                 #   valueFrom:
                 #     secretKeyRef:
-                #       name: seerr-api-key   
-                #       key: apiKey          
+                #       name: seerr-api-key   # à adapter
+                #       key: apiKey           # à adapter
               command:
                 - /bin/sh
                 - -c
                 - |
                   set -u
-                  log() { echo "[$(date +%H:%M:%S)] $*"; }
-                  die() { log "ERREUR: $*"; exit 1; }
+                  log() { echo "[$$(date +%H:%M:%S)] $$*"; }
+                  die() { log "ERREUR: $$*"; exit 1; }
 
                   log "=== Démarrage sync emails LLDAP -> Seerr ==="
-                  log "SEERR_URL=$SEERR_URL"
-                  log "LLDAP_URL=$LLDAP_URL"
-                  log "LLDAP_USER=$LLDAP_USER"
-                  [ -n "${SEERR_API_KEY:-}" ] && log "SEERR_API_KEY présent (${#SEERR_API_KEY} caractères)" || die "SEERR_API_KEY vide"
-                  [ -n "${LLDAP_PASSWORD:-}" ] && log "LLDAP_PASSWORD présent (${#LLDAP_PASSWORD} caractères)" || die "LLDAP_PASSWORD vide"
+                  log "SEERR_URL=$$SEERR_URL"
+                  log "LLDAP_URL=$$LLDAP_URL"
+                  log "LLDAP_USER=$$LLDAP_USER"
+                  [ -n "$$SEERR_API_KEY" ] && log "SEERR_API_KEY présent" || die "SEERR_API_KEY vide"
+                  [ -n "$$LLDAP_PASSWORD" ] && log "LLDAP_PASSWORD présent" || die "LLDAP_PASSWORD vide"
 
                   log "Installation de curl et jq..."
                   apk add --no-cache curl jq >/dev/null 2>&1 || die "apk add a échoué (pas d'accès réseau ?)"
 
                   # ---------- 1. LLDAP login ----------
                   log "--- Étape 1: login LLDAP ---"
-                  payload=$(jq -n --arg u "$LLDAP_USER" --arg p "$LLDAP_PASSWORD" '{username:$u,password:$p}')
-                  code=$(curl -sS -m 15 -o /tmp/login.json -w '%{http_code}' -X POST "$LLDAP_URL/auth/simple/login" \
+                  payload=$$(jq -n --arg u "$$LLDAP_USER" --arg p "$$LLDAP_PASSWORD" '{username:$$u,password:$$p}')
+                  code=$$(curl -sS -m 15 -o /tmp/login.json -w '%{http_code}' -X POST "$$LLDAP_URL/auth/simple/login" \
                     -H "Content-Type: application/json" \
-                    -d "$payload")
-                  log "HTTP $code"
-                  if [ "$code" != "200" ]; then
-                    log "Réponse: $(cat /tmp/login.json)"
+                    -d "$$payload")
+                  log "HTTP $$code"
+                  if [ "$$code" != "200" ]; then
+                    log "Réponse: $$(cat /tmp/login.json)"
                     die "login LLDAP échoué (vérifie URL, port 17170, user/mot de passe)"
                   fi
-                  TOKEN=$(jq -r .token /tmp/login.json)
-                  [ -n "$TOKEN" ] && [ "$TOKEN" != "null" ] || die "token LLDAP vide"
+                  TOKEN=$$(jq -r .token /tmp/login.json)
+                  [ -n "$$TOKEN" ] && [ "$$TOKEN" != "null" ] || die "token LLDAP vide"
                   log "Token LLDAP obtenu"
 
                   # ---------- 2. LLDAP users ----------
                   log "--- Étape 2: liste des utilisateurs LLDAP ---"
-                  code=$(curl -sS -m 15 -o /tmp/ldap.json -w '%{http_code}' -X POST "$LLDAP_URL/api/graphql" \
-                    -H "Authorization: Bearer $TOKEN" \
+                  code=$$(curl -sS -m 15 -o /tmp/ldap.json -w '%{http_code}' -X POST "$$LLDAP_URL/api/graphql" \
+                    -H "Authorization: Bearer $$TOKEN" \
                     -H "Content-Type: application/json" \
                     -d '{"query":"{ users { id email } }"}')
-                  log "HTTP $code"
-                  if [ "$code" != "200" ]; then
-                    log "Réponse: $(cat /tmp/ldap.json)"
+                  log "HTTP $$code"
+                  if [ "$$code" != "200" ]; then
+                    log "Réponse: $$(cat /tmp/ldap.json)"
                     die "requête GraphQL LLDAP échouée"
                   fi
                   if jq -e '.errors' /tmp/ldap.json >/dev/null 2>&1; then
-                    log "Erreurs GraphQL: $(jq -c .errors /tmp/ldap.json)"
+                    log "Erreurs GraphQL: $$(jq -c .errors /tmp/ldap.json)"
                     die "GraphQL a renvoyé des erreurs"
                   fi
                   jq -r '.data.users[] | "\(.id|ascii_downcase)\t\(.email)"' /tmp/ldap.json > /tmp/ldap.tsv
-                  log "Utilisateurs LLDAP trouvés: $(wc -l < /tmp/ldap.tsv)"
-                  while IFS="$(printf '\t')" read -r u m; do
-                    log "  LLDAP: id=$u email=${m:-<vide>}"
+                  log "Utilisateurs LLDAP trouvés: $$(wc -l < /tmp/ldap.tsv)"
+                  while IFS="$$(printf '\t')" read -r u m; do
+                    log "  LLDAP: id=$$u email=$$m"
                   done < /tmp/ldap.tsv
 
                   # ---------- 3. Seerr users ----------
                   log "--- Étape 3: liste des utilisateurs Seerr ---"
-                  code=$(curl -sS -m 15 -o /tmp/seerr.json -w '%{http_code}' \
-                    -H "X-Api-Key: $SEERR_API_KEY" "$SEERR_URL/api/v1/user?take=500")
-                  log "HTTP $code"
-                  if [ "$code" != "200" ]; then
-                    log "Réponse: $(head -c 500 /tmp/seerr.json)"
+                  code=$$(curl -sS -m 15 -o /tmp/seerr.json -w '%{http_code}' \
+                    -H "X-Api-Key: $$SEERR_API_KEY" "$$SEERR_URL/api/v1/user?take=500")
+                  log "HTTP $$code"
+                  if [ "$$code" != "200" ]; then
+                    log "Réponse: $$(head -c 500 /tmp/seerr.json)"
                     die "appel API Seerr échoué (vérifie URL, port 5055, clé API)"
                   fi
-                  log "Utilisateurs Seerr total: $(jq '.results | length' /tmp/seerr.json)"
-                  jq -r '.results[] | "  Seerr: id=\(.id) username=\(.username // "-") jellyfin=\(.jellyfinUsername // "-") plex=\(.plexUsername // "-") email=\(if (.email // "") == "" then "<vide>" else .email end)"' /tmp/seerr.json
+                  log "Utilisateurs Seerr total: $$(jq '.results | length' /tmp/seerr.json)"
 
                   # Tous les utilisateurs, avec l'email actuel en 3e colonne
                   jq -r '.results[]
                     | "\(.id)\t\((.jellyfinUsername // .username // .plexUsername // "") | ascii_downcase)\t\(.email // "")"' \
                     /tmp/seerr.json > /tmp/seerr_users.tsv
-                  log "Utilisateurs Seerr à vérifier: $(wc -l < /tmp/seerr_users.tsv)"
+                  log "Utilisateurs Seerr à vérifier: $$(wc -l < /tmp/seerr_users.tsv)"
 
                   # ---------- 4. Mise à jour ----------
                   log "--- Étape 4: mise à jour ---"
                   ok=0; same=0; skip=0; fail=0
-                  while IFS="$(printf '\t')" read -r sid name current; do
-                    if [ -z "$name" ]; then
-                      log "SKIP id=$sid: pas de nom d'utilisateur exploitable"
-                      skip=$((skip+1)); continue
+                  while IFS="$$(printf '\t')" read -r sid name current; do
+                    if [ -z "$$name" ]; then
+                      log "SKIP id=$$sid: pas de nom d'utilisateur exploitable"
+                      skip=$$((skip+1)); continue
                     fi
-                    mail=$(awk -F'\t' -v n="$name" '$1==n {print $2}' /tmp/ldap.tsv)
-                    if [ -z "$mail" ]; then
-                      log "SKIP $name (id=$sid): introuvable dans LLDAP ou email vide"
-                      skip=$((skip+1)); continue
+                    mail=$$(awk -F'\t' -v n="$$name" '$$1==n {print $$2}' /tmp/ldap.tsv)
+                    if [ -z "$$mail" ]; then
+                      log "SKIP $$name (id=$$sid): introuvable dans LLDAP ou email vide"
+                      skip=$$((skip+1)); continue
                     fi
-                    if [ "$current" = "$mail" ]; then
-                      log "OK   $name (id=$sid): déjà à jour ($mail)"
-                      same=$((same+1)); continue
+                    if [ "$$current" = "$$mail" ]; then
+                      log "OK   $$name (id=$$sid): déjà à jour ($$mail)"
+                      same=$$((same+1)); continue
                     fi
-                    log "MAJ $name (id=$sid): '${current:-<vide>}' -> $mail"
-                    body=$(jq -n --arg e "$mail" --arg u "$name" '{email:$e,username:$u}')
-                    code=$(curl -sS -m 15 -o /tmp/upd.json -w '%{http_code}' -X POST \
-                      -H "X-Api-Key: $SEERR_API_KEY" \
+                    log "MAJ $$name (id=$$sid): '$$current' -> $$mail"
+                    body=$$(jq -n --arg e "$$mail" --arg u "$$name" '{email:$$e,username:$$u}')
+                    code=$$(curl -sS -m 15 -o /tmp/upd.json -w '%{http_code}' -X POST \
+                      -H "X-Api-Key: $$SEERR_API_KEY" \
                       -H "Content-Type: application/json" \
-                      -d "$body" \
-                      "$SEERR_URL/api/v1/user/$sid/settings/main")
-                    log "  HTTP $code - $(head -c 300 /tmp/upd.json)"
-                    case "$code" in
-                      200|201) ok=$((ok+1)) ;;
-                      *) fail=$((fail+1)) ;;
+                      -d "$$body" \
+                      "$$SEERR_URL/api/v1/user/$$sid/settings/main")
+                    log "  HTTP $$code - $$(head -c 300 /tmp/upd.json)"
+                    case "$$code" in
+                      200|201) ok=$$((ok+1)) ;;
+                      *) fail=$$((fail+1)) ;;
                     esac
                   done < /tmp/seerr_users.tsv
 
-                  log "=== Terminé: $ok mis à jour, $same déjà à jour, $skip ignorés, $fail échecs ==="
-                  [ "$fail" -eq 0 ] || exit 1
+                  log "=== Terminé: $$ok mis à jour, $$same déjà à jour, $$skip ignorés, $$fail échecs ==="
+                  [ "$$fail" -eq 0 ] || exit 1
 
 # apiVersion: batch/v1
 # kind: CronJob
