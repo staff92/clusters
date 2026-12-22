@@ -18,9 +18,6 @@ spec:
           containers:
             - name: sync
               image: alpine:3.20
-              # envFrom:
-              #   - secretRef:
-              #       name: seerr-email-sync
               env:
                 - name: SEERR_URL
                   value: http://servarr-seerr.media.svc.cluster.local:5055
@@ -28,11 +25,6 @@ spec:
                   value: http://lldap-http.lldap.svc.cluster.local:17170
                 - name: LLDAP_USER
                   value: "admin"
-                - name: LLDAP_PASSWORD
-                  valueFrom:
-                    secretKeyRef:
-                      name: lldap-credentials      
-                      key: ldapUserPass 
                 # - SEERR_API_KEY
               command:
                 - /bin/sh
@@ -47,7 +39,7 @@ spec:
                   log "LLDAP_URL=$LLDAP_URL"
                   log "LLDAP_USER=$LLDAP_USER"
                   [ -n "${SEERR_API_KEY:-}" ] && log "SEERR_API_KEY présent (${#SEERR_API_KEY} caractères)" || die "SEERR_API_KEY vide"
-                  [ -n "${LLDAP_PASSWORD:-}" ] && log "LLDAP_PASSWORD présent" || die "LLDAP_PASSWORD vide"
+                  [ -n "${LDAP_ADMIN_PASSWORD:-}" ] && log "LDAP_ADMIN_PASSWORD présent" || die "LDAP_ADMIN_PASSWORD vide"
 
                   log "Installation de curl et jq..."
                   apk add --no-cache curl jq >/dev/null 2>&1 || die "apk add a échoué (pas d'accès réseau ?)"
@@ -56,7 +48,7 @@ spec:
                   log "--- Étape 1: login LLDAP ---"
                   code=$(curl -s -o /tmp/login.json -w '%{http_code}' -X POST "$LLDAP_URL/auth/simple/login" \
                     -H "Content-Type: application/json" \
-                    -d "{\"username\":\"$LLDAP_USER\",\"password\":\"$LLDAP_PASSWORD\"}")
+                    -d "{\"username\":\"$LLDAP_USER\",\"password\":\"$LDAP_ADMIN_PASSWORD\"}")
                   log "HTTP $code"
                   if [ "$code" != "200" ]; then
                     log "Réponse: $(cat /tmp/login.json)"
