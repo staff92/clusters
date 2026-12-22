@@ -3,7 +3,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: seerr-email-sync
-  namespace: lldap
+  namespace: media
 spec:
   schedule: "*/30 */2 * * *"
   concurrencyPolicy: Forbid

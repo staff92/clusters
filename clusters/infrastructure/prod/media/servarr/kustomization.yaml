@@ -6,7 +6,7 @@ resources:
   - repo.yaml
   - pvc.yaml
   - release.yaml
-  - cronjobs.yaml
+  # - cronjobs.yaml
 configMapGenerator:
   - name: servarr-values
     files:
