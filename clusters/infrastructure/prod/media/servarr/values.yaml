@@ -142,7 +142,7 @@ jellyfin:
       existingClaim: "servarr-jellyfin-media"
       # subPath: "media"
       accessMode: ReadWriteMany
-      size: 1Ti
+      size: 2Ti
       labels: {}
       annotations: {}
 

@@ -984,7 +984,7 @@ force synch (pvc, ingress ...)
 flux reconcile -n media helmrelease servarr --with-source --force
 ```
 
-Pull all images on node (be carefull)
+Pull all images on node (be carefull, resource-heavy)
 
 ```bash
 sudo k0s ctr images ls -q | while read img; do sudo k0s ctr images pull "$img"; done
