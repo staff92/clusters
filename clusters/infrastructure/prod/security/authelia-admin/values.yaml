@@ -220,10 +220,10 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      priority: 1000
+      priority: 10000
       match: >-
         Host(`auth.${CLUSTER_DOMAIN}`) &&
-        Path(`/auth-admin`)
+        PathPrefix(`/auth-admin`)
       services:
         - name: authelia-admin
           port: 9093
