@@ -990,6 +990,12 @@ Pull all images on node (be carefull)
 sudo k0s ctr images ls -q | while read img; do sudo k0s ctr images pull "$img"; done
 ```
 
+Clean unused
+
+```bash
+sudo k0s ctr images prune --all
+```
+
 Image distroless terminal
 
 ```bash
