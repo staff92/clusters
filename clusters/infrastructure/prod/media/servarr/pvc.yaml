@@ -9,4 +9,4 @@ spec:
   storageClassName: "juicefs-sc"
   resources:
     requests:
-      storage: 1Ti
+      storage: 2Ti
