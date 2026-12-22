@@ -6,6 +6,7 @@ metadata:
 provisioner: csi.juicefs.com
 reclaimPolicy: Retain
 volumeBindingMode: Immediate
+allowVolumeExpansion: true
 parameters:
   csi.storage.k8s.io/node-publish-secret-name: juicefs-sc-secret
   csi.storage.k8s.io/node-publish-secret-namespace: kube-system

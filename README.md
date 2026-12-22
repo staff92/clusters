@@ -375,6 +375,7 @@ juicefs config redis://redis.kube-system.svc.cluster.local:6379/1 --capacity 204
 
 kubectl patch sc juicefs-sc -p '{"allowVolumeExpansion": true}'
 kubectl patch pvc servarr-jellyfin-media -p '{"spec":{"resources":{"requests":{"storage":"2Ti"}}}}'
+kubectl patch pv pvc-5dbab55f-fe3d-41c1-9d92-a17140076197 -p '{"spec":{"capacity":{"storage":"2Ti"}}}'
 
 juicefs quota list redis://redis.kube-system.svc.cluster.local:6379/1 
 juicefs quota set redis://redis.kube-system.svc.cluster.local:6379/1 --path /pvc-5dbab55f-fe3d-41c1-9d92-a17140076197 --capacity 2048
@@ -482,6 +483,16 @@ To use forward auth, just add annotation on ingress / ingressroute / httproute
     annotations:
       traefik.ingress.kubernetes.io/router.middlewares: authelia-forwardauth-authelia@kubernetescrd
 ```
+
+Authelia Admin implements concept of protected users. Protected users are users which belong to the following groups: lldap_admin, lldap_password_manager, lldap_strict_readonly, authelia_user_manager. Only users with membership in lldap_admin can do anything with other protected users. Protected users are implemented to prevent access rights escalation.
+
+Add your users of Authelia Admin in the following groups:
+
+lldap_password_manager - can list users, groups and change password of not protected users
+authelia_user_manager - lldap_password_manager access rights + can create, edit and delete users, can change memeberhip and password of non protected users
+lldap_admin - full access rights
+
+
 
 # SERVARR [MANUAL]
 
