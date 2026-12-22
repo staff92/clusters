@@ -230,5 +230,5 @@ spec:
       middlewares:
         - name: vpn-whitelist-ip
           namespace: traefik
-        - name: authelia-admin-strip
+        # - name: authelia-admin-strip
   tls: {}
