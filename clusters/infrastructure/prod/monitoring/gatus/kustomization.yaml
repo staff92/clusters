@@ -5,7 +5,7 @@ resources:
   - namespace.yaml
   - repo.yaml
   - release.yaml
-  - secret.yaml
+  # - secret.yaml
 configMapGenerator:
   - name: gatus-values
     files:
