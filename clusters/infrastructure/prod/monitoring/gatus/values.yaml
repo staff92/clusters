@@ -322,7 +322,7 @@ config:
         - "[BODY].status.indicator == none"
       alerts:
         - type: ntfy
-          description: "https://status.scaleway.com/api/v2/status.json"
+          description: "https://status.scaleway.com"
 
     - name: Microsoft 365 Admin Center
       group: Status externes
@@ -333,7 +333,7 @@ config:
         - "[BODY] == pat(*Available*)"
       alerts:
         - type: ntfy
-          description: "https://status.cloud.microsoft/"
+          description: "https://status.cloud.microsoft"
     
     - name: OVH Web Cloud
       group: External status
