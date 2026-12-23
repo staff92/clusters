@@ -323,7 +323,18 @@ config:
       alerts:
         - type: ntfy
           description: "https://status.scaleway.com/api/v2/status.json"
-          
+
+    - name: Microsoft 365 Admin Center
+      group: Status externes
+      url: "https://status.cloud.microsoft/api/feed/mac"
+      interval: 1h
+      conditions:
+        - "[STATUS] == 200"
+        - "[BODY] == pat(*Available*)"
+      alerts:
+        - type: ntfy
+          description: "https://status.cloud.microsoft/"
+    
     - name: OVH Web Cloud
       group: External status
       url: "https://web-cloud.status-ovhcloud.com/api/v2/status.json"
