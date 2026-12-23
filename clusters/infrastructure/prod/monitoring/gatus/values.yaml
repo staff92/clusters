@@ -320,7 +320,9 @@ config:
       conditions:
         - "[STATUS] == 200"
         - "[BODY].status.indicator == none"
-  
+      alerts:
+      - type: ntfy
+          
     - name: OVH Web Cloud
       group: External status
       url: "https://web-cloud.status-ovhcloud.com/api/v2/status.json"
