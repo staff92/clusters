@@ -147,11 +147,11 @@ gateway:
 # Expects key: value
 env:
   # GATUS_CONFIG_PATH: config/config.yaml
-  GATUS_CONFIG_EMAIL_PASSWORD:
-    valueFrom:
-      secretKeyRef:
-        name: gatus-mail-secret
-        key: mail-password
+  # GATUS_CONFIG_EMAIL_PASSWORD:
+  #   valueFrom:
+  #     secretKeyRef:
+  #       name: gatus-mail-secret
+  #       key: mail-password
 
 envFrom: []
   # - secretRef:
@@ -325,7 +325,7 @@ config:
           description: "https://status.scaleway.com"
 
     - name: Microsoft 365 Admin Center
-      group: Status externes
+      group: External status
       url: "https://status.cloud.microsoft/api/feed/mac"
       interval: 1h
       conditions:
