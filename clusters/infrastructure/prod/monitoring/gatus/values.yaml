@@ -251,7 +251,11 @@ networkPolicy:
 # ref: https://github.com/TwiN/gatus#configuration
 config:
   endpoints:
+  
+  # PUBLIC
+  
     - name: Homepage
+      group: Public
       url: https://homepage.${CLUSTER_DOMAIN}
       interval: 1h
       conditions:
@@ -259,6 +263,7 @@ config:
       alerts:
         - type: ntfy
     - name: Vaultwarden
+      group: Public
       url: https://pwd.${CLUSTER_DOMAIN}
       interval: 1h
       conditions:
@@ -266,6 +271,7 @@ config:
       alerts:
         - type: ntfy
     - name: jellyfin
+      group: Public
       url: https://jelly.${CLUSTER_DOMAIN}
       interval: 1h
       conditions:
@@ -273,13 +279,79 @@ config:
       alerts:
         - type: ntfy
     - name: Authelia
-      #url: http://127.0.0.1:9999
+      group: Public
       url: https://auth.${CLUSTER_DOMAIN}
       interval: 1h
       conditions:
         - "[STATUS] == 200"
       alerts:
         - type: ntfy
+          
+  # EXTERNAL STATUS
+    
+    - name: Atlassian
+      group: External status
+      url: "https://status.atlassian.com/api/v2/status.json"
+      interval: 1h
+      conditions:
+        - "[STATUS] == 200"
+        - "[BODY].status.indicator == none"
+  
+    - name: Discord
+      group: External status
+      url: "https://discordstatus.com/api/v2/status.json"
+      interval: 1h
+      conditions:
+        - "[STATUS] == 200"
+        - "[BODY].status.indicator == none"
+  
+    - name: World of Warcraft
+      group: External status
+      url: "https://worldofwarcraft.statuspage.io/api/v2/status.json"
+      interval: 1h
+      conditions:
+        - "[STATUS] == 200"
+        - "[BODY].status.indicator == none"
+  
+    - name: Scaleway
+      group: External status
+      url: "https://status.scaleway.com/api/v2/status.json"
+      interval: 1h
+      conditions:
+        - "[STATUS] == 200"
+        - "[BODY].status.indicator == none"
+  
+    - name: OVH Web Cloud
+      group: External status
+      url: "https://web-cloud.status-ovhcloud.com/api/v2/status.json"
+      interval: 1h
+      conditions:
+        - "[STATUS] == 200"
+        - "[BODY].status.indicator == none"
+  
+    - name: OVH Public Cloud
+      group: External status
+      url: "https://public-cloud.status-ovhcloud.com/api/v2/status.json"
+      interval: 1h
+      conditions:
+        - "[STATUS] == 200"
+        - "[BODY].status.indicator == none"
+  
+    - name: OVH Bare Metal
+      group: External status
+      url: "https://bare-metal-servers.status-ovhcloud.com/api/v2/status.json"
+      interval: 1h
+      conditions:
+        - "[STATUS] == 200"
+        - "[BODY].status.indicator == none"
+  
+    - name: OVH Network
+      group: External status
+      url: "https://network.status-ovhcloud.com/api/v2/status.json"
+      interval: 1h
+      conditions:
+        - "[STATUS] == 200"
+        - "[BODY].status.indicator == none"
   alerting:
     ntfy:
       topic: "gatus"
@@ -293,3 +365,31 @@ config:
 
 # Name of an external ConfigMap resource. If set, `config` is ignored.
 externalConfigMap: ""
+
+# FLUX RSS 
+
+#   # Azure : flux RSS, on vérifie juste la disponibilité
+#   - name: Azure Status
+#     group: Status externes
+#     url: "https://azure.status.microsoft/en-us/status/feed/"
+#     interval: 5m
+#     conditions:
+#       - "[STATUS] == 200"
+
+# NEED FILTER
+
+#   # Google Cloud Platform
+#   - name: Google Cloud
+#     group: Status externes
+#     url: "https://status.cloud.google.com/incidents.json"
+#     interval: 5m
+#     conditions:
+#       - "[STATUS] == 200"
+
+  # - name: Google Workspace (Gmail)
+  #   group: Status externes
+  #   url: "https://www.google.com/appsstatus/dashboard/incidents.json"
+  #   interval: 5m
+  #   conditions:
+  #     - "[STATUS] == 200"
+  #     - "[BODY] == pat(*Gmail*)"  
