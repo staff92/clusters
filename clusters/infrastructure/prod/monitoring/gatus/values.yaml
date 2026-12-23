@@ -321,7 +321,7 @@ config:
         - "[STATUS] == 200"
         - "[BODY].status.indicator == none"
       alerts:
-      - type: ntfy
+        - type: ntfy
           
     - name: OVH Web Cloud
       group: External status
