@@ -334,7 +334,6 @@ RWX
 media/servarr-jellyfin-media        
 juicefs-sc   
 
-Media
 .
 ├── downloads (qittorrent)
 │
@@ -342,7 +341,8 @@ Media
 ├── music   (others)
 ├── tv      (others)
 │ 
-└── sftp_users  (sftp)
+.
+└── backup  
 [...]
 ```
 
