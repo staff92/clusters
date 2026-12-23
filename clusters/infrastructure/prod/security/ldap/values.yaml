@@ -329,9 +329,11 @@ bootstrap:
     - authelia_user_manager
     - sftpgo_admin
     - sftpgo_manager
-    # - kubeshark-admin
+
+    #### DEFAULT GROUPS
     # - lldap_admin
     # - lldap_password_manager
+    # - lldap_strict_readonly
     
 #ldap-userX-email
 #ldap-userX-lastname
