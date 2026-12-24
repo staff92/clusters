@@ -20,7 +20,7 @@ metadata:
     gethomepage.dev/href: "https://traefik.${CLUSTER_DOMAIN}/logs"
     gethomepage.dev/enabled: "true"
     gethomepage.dev/description: "Real-time web log analyzer"
-    gethomepage.dev/group: Private
+    gethomepage.dev/group: Infrastructure
     gethomepage.dev/icon: "sh-goaccess.png"
     #gethomepage.dev/app: goaccess # optional, may be needed if app.kubernetes.io/name != ingress metadata.name     #"sh-amutorrent.png"
     gethomepage.dev/name: goaccess
