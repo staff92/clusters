@@ -13,6 +13,7 @@ resources:
   - proxy/traefik
   - proxy/metallb
   - proxy/sablier
+  - proxy/goaccess
 #! SECURITY
   - security/ldap
   - security/authelia

@@ -1,0 +1,10 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: goaccess
+spec:
+  interval: 1h
+  url: oci://ghcr.io/quenchworks/charts/goaccess
+  ref:
+    tag: 1.2.2026122000

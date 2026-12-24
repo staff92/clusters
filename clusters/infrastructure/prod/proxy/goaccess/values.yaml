@@ -1,8 +1,13 @@
+# oci://ghcr.io/quenchworks/charts/goaccess
+
 # The digest below is the contract with the image factory. CI rewrites it from
 # the image-published dispatch after every green image build. It is never a tag.
 image:
-  repository: ghcr.io/quenchworks/images/goaccess
-  digest: "sha256:637d1ea3843c6ff7cfd73997e7fd88f6cff12dcb6b747a99ff440dfef31ea69c"
+  repository: allinurl/goaccess
+  tag: latest
+  digest: ""
+  #repository: ghcr.io/quenchworks/images/goaccess
+  #digest: "sha256:637d1ea3843c6ff7cfd73997e7fd88f6cff12dcb6b747a99ff440dfef31ea69c"
   pullPolicy: IfNotPresent
 
 nameOverride: ""
@@ -26,6 +31,7 @@ wsUrl: ""
 extraArgs: 
   - --ignore-crawlers
   - --exclude-ip=10.0.0.0-10.255.255.255
+  - --geoip-database=/geoip/city.mmdb
 
 # Static file server for the HTML report (our caddy image, pinned by digest).
 web:
@@ -61,9 +67,28 @@ updateStrategy: {}
 extraEnvVars: []
 extraEnvVarsCM: ""
 extraEnvVarsSecret: ""
-extraVolumes: []
-extraVolumeMounts: []
-initContainers: []
+extraVolumes:
+  - name: geoip
+    emptyDir: {}
+extraVolumeMounts:
+  - name: geoip 
+    mountPath: /geoip
+    readOnly: true
+initContainers:
+  - name: geoip
+    image: busybox
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        wget -O /tmp/city.gz "https://download.db-ip.com/free/dbip-city-lite-$(date +%Y-%m).mmdb.gz"
+        gunzip -c /tmp/city.gz > /geoip/city.mmdb
+        chmod 644 /geoip/city.mmdb
+        ls -l /geoip
+    volumeMounts:
+      - name: geoip
+        mountPath: /geoip
 sidecars: []
 lifecycleHooks: {}
 podSecurityContext: {}

@@ -1,0 +1,28 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: goaccess
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: goaccess
+  valuesFrom:
+    - kind: ConfigMap
+      name: goaccess-values
+      valuesKey: values.yaml
+  # postRenderers:
+  #   - kustomize:
+  #       patches:
+  #         - target:
+  #             kind: Deployment
+  #             name: goaccess-goaccessgo
+  #           patch: |
+  #             apiVersion: apps/v1
+  #             kind: Deployment
+  #             metadata:
+  #               name: goaccess-goaccessgo
+  #               labels:
+  #                 sablier.enable: "true"
+  #                 sablier.group: goaccessgo

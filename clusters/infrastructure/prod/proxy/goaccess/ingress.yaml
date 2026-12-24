@@ -1,0 +1,42 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: goaccess-strip
+  namespace: traefik
+spec:
+  stripPrefix:
+    prefixes:
+      - /logs
+
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: goaccess
+  namespace: traefik
+  annotations:
+    #traefik.ingress.kubernetes.io/router.middlewares: authelia-chain-authelia-auth@kubernetescrd
+    gethomepage.dev/href: "https://traefik.${CLUSTER_DOMAIN}/logs"
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/description: "Real-time web log analyzer"
+    gethomepage.dev/group: Private
+    gethomepage.dev/icon: "sh-goaccess.png"
+    #gethomepage.dev/app: goaccess # optional, may be needed if app.kubernetes.io/name != ingress metadata.name     #"sh-amutorrent.png"
+    gethomepage.dev/name: goaccess
+    gethomepage.dev/pod-selector: "app.kubernetes.io/instance=goaccess"
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`traefik.${CLUSTER_DOMAIN}`) && PathPrefix(`/logs`)
+      kind: Rule
+      priority: 10000
+      middlewares:
+        - name: 'vpn-whitelist-ip'
+          namespace: 'traefik'
+        - name: goaccess-strip
+          namespace: 'traefik'
+      services:
+        - name: goaccess-goaccess
+          port: 8080
