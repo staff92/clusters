@@ -29,6 +29,17 @@ spec:
   entryPoints:
     - websecure
   routes:
+    - match: Host(`traefik.${CLUSTER_DOMAIN}`) && PathPrefix(`/logs/ws`)
+      kind: Rule
+      priority: 10001        
+      middlewares:
+        - name: vpn-whitelist-ip
+          namespace: traefik
+        - name: goaccess-strip
+          namespace: traefik
+      services:
+        - name: goaccess-goaccess
+          port: 7890
     - match: Host(`traefik.${CLUSTER_DOMAIN}`) && PathPrefix(`/logs`)
       kind: Rule
       priority: 10000

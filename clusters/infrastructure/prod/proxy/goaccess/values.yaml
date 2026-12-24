@@ -25,7 +25,8 @@ logs:
 
 # Where browsers reach the WebSocket (service.wsPort), e.g. wss://stats.example.com:7890. Empty:
 # the page's own host on port 7890.
-wsUrl: ""
+wsUrl: "wss://traefik.${CLUSTER_DOMAIN}:443/logs/ws"
+# wsUrl: ""
 
 # Extra `goaccess` flags, e.g. --ignore-crawlers or --exclude-ip=10.0.0.0-10.255.255.255.
 extraArgs: 
