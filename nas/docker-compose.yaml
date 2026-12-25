@@ -1,0 +1,113 @@
+# docker-compose.yml
+services:
+  tailscale:
+    image: tailscale/tailscale:latest
+    container_name: tailscale
+    network_mode: host      
+    hostname: tailscale        
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}         
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false                  
+      - TS_EXTRA_ARGS=--login-server=${HEADSCALE_URL} --accept-dns=false
+      - TS_HOSTNAME=nas
+    volumes:
+      - ./tailscale:/var/lib/tailscale
+      # linux only - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=false"
+
+  traefik:
+    image: traefik:v3.7.13
+    container_name: traefik
+    network_mode: host      
+    depends_on:
+      - tailscale
+    command:
+      - --api.dashboard=true
+      - --api.insecure=false                 
+      - --providers.docker=true
+      - --entrypoints.web.address=:80
+      - --log.level=INFO
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - traefik.enable=true
+      - traefik.instance=traefik
+      - traefik.http.routers.dashboard-traefik.rule=Host(`nas.${DOMAIN}`)
+      - traefik.http.routers.dashboard-traefik.entrypoints=web
+      - traefik.http.routers.dashboard-traefik.service=api@internal
+      - traefik.http.services.dashboard-traefik.loadbalancer.server.port=8080
+      #! MIDDLEWARES
+      - "traefik.http.middlewares.uservpn.ipallowlist.sourcerange=100.64.0.2/32,100.64.0.3/32"
+      - "traefik.http.middlewares.servervpn.ipallowlist.sourcerange=100.64.0.1/32"
+    restart: unless-stopped
+
+    #! S3 SERVICES
+    # Master UI:       http://172.17.0.2:9333
+    # Volume Server:   http://172.17.0.2:9340
+    # Filer UI:        http://172.17.0.2:8888
+    # WebDAV:          http://172.17.0.2:7333
+    # S3 Endpoint:     http://172.17.0.2:8333
+    # Iceberg Catalog: http://172.17.0.2:8181
+    # Lance Namespace: http://172.17.0.2:9101
+    # Admin UI:        http://127.0.0.1:12535
+
+  seaweedfs:
+    image: chrislusf/seaweedfs
+    container_name: seaweedfs
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        weed admin -port=12535 -master=127.0.0.1:9333 -adminUser="${ADMIN_USER}" -adminPassword="${ADMIN_PASSWORD}" &
+        exec weed server -s3 -dir=/data -master.dir=/meta -volume.dir.idx=/meta/idx -filer -volume.max=0 -master.telemetry=false -ip=0.0.0.0 -ip.bind=0.0.0.0
+    restart: unless-stopped
+    volumes:
+      - /volume1/s3:/data
+      - ./seaweedfs/meta:/meta
+    ports: 
+      - "8333:8333"   # S3 API
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.master.rule=Host(`master.${DOMAIN}`)
+      - traefik.http.routers.master.entrypoints=web
+      - traefik.http.routers.master.service=master
+      - traefik.http.routers.master.middlewares=uservpn
+      - traefik.http.services.master.loadbalancer.server.port=9333
+      - traefik.http.routers.filer.rule=Host(`filer.${DOMAIN}`)
+      - traefik.http.routers.filer.entrypoints=web
+      - traefik.http.routers.filer.service=filer
+      - traefik.http.routers.filer.middlewares=uservpn
+      - traefik.http.services.filer.loadbalancer.server.port=8888
+      - traefik.http.routers.admin.rule=Host(`admin.${DOMAIN}`)
+      - traefik.http.routers.admin.entrypoints=web
+      - traefik.http.routers.admin.service=admin
+      - traefik.http.routers.admin.middlewares=uservpn
+      - traefik.http.services.admin.loadbalancer.server.port=12535
+
+  portabase:
+    container_name: portabase-app
+    image: portabase/portabase:latest
+    restart: always
+    env_file: .env
+    environment:
+        - TZ=Europe/Paris
+    volumes:
+      - ./portabase/data:/data
+    healthcheck:
+        test: ["CMD-SHELL", "curl -f http://localhost/api/health"]
+        interval: 30s
+        timeout: 5s
+        retries: 3
+        start_period: 60s
+    ports:
+      - "8887:80"
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.portabase.rule=Host(`backup.${DOMAIN}`)
+      - traefik.http.routers.portabase.entrypoints=web
+      - traefik.http.services.portabase.loadbalancer.server.port=80
