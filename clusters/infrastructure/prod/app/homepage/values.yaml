@@ -196,6 +196,12 @@ config:
             configurations. Writing technical documentation. ⚙️ Python, React, Postgresql"
             href: https://www.thalesgroup.com/fr
 
+    - CODE:
+      - Awesome!:
+          href: https://github.com/staff92/clusters
+          icon: si-flux.svg
+          description: "This stack is full InfraAsCode with k0s & fluxCD ! Check the code :)"
+
     - STACK:
       - Public:
         - Vault:
@@ -213,6 +219,10 @@ config:
             showStats: true
             description: "Authelia is an open-source authentication and authorization server"
       - Private: 
+        - Awesome!:
+            href: https://github.com/staff92/clusters
+            icon: si-flux.svg
+            description: "This stack is full InfraAsCode with k0s & fluxCD ! Check the code :)"
       - Infrastructure:
         - Sablier:
             href: https://sablierapp.dev
@@ -230,11 +240,11 @@ config:
             description: "Agent for the Portabase Server. Database backup & restore"
 
 
-    - CODE:
-      - Awesome!:
-          href: https://github.com/staff92/clusters
-          icon: si-flux.svg
-          description: "This stack is full InfraAsCode with k0s & fluxCD ! Check the code :)"
+    # - CODE:
+    #   - Awesome!:
+    #       href: https://github.com/staff92/clusters
+    #       icon: si-flux.svg
+    #       description: "This stack is full InfraAsCode with k0s & fluxCD ! Check the code :)"
         # - Traefik:
         #     href: https://traefik.${CLUSTER_DOMAIN}
         #     icon: traefik.png
