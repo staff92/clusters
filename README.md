@@ -1036,6 +1036,15 @@ Mount with sshfs
 sshfs -p 2222 admin@X.X.X.X:/docker-compose ~/cluster-nas  -o sshfs_debug
 ```
 
+Unblock volume creation on seaweed 
+
+```
+lock
+volume.growth.resume
+unlock
+exit
+```
+
 Remove all not running pods
 
 ```

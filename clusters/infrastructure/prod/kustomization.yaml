@@ -25,6 +25,7 @@ resources:
   - monitoring/gatus
   - monitoring/kubenav
   - monitoring/ntfy
+  - monitoring/portabase-agent
 #! MEDIA
   - media/servarr
   - media/autothrottle
