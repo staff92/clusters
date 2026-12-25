@@ -383,6 +383,10 @@ juicefs quota list redis://redis.kube-system.svc.cluster.local:6379/1
 juicefs quota set redis://redis.kube-system.svc.cluster.local:6379/1 --path /pvc-5dbab55f-fe3d-41c1-9d92-a17140076197 --capacity 2048
 
 kubectl rollout restart deployment servarr-sonarr servarr-radarr servarr-qbittorrent servarr-jellyfin sftp-sftpgo
+
+# Maintenance => Scale down all applications using juicefs
+juicefs umount --flush /mnt/jfs
+juicefs status redis://redis.kube-system.svc.cluster.local:6379/1 => Sessions empty
 ```
 
 # LOAD BALANCER + ANALYTICS 
@@ -1043,6 +1047,15 @@ lock
 volume.growth.resume
 unlock
 exit
+```
+
+Migration S3
+
+```
+rclone config create r2 s3 provider=Cloudflare access_key_id=CLE_R2 secret_access_key=SECRET_R2 endpoint=https://ID.r2.cloudflarestorage.com
+rclone config create seaweed s3 provider=SeaweedFS access_key_id=CLE secret_access_key=SECRET endpoint=http://NAS:8333
+rclone copy r2:bucket seaweed:bucket --progress --transfers 16
+rclone check r2:bucket seaweed:bucket
 ```
 
 Remove all not running pods
