@@ -617,3 +617,4 @@ podMonitor:
 
   # -- Scrape timeout (e.g., 10s).
   scrapeTimeout: 10s
+

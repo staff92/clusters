@@ -1024,6 +1024,18 @@ tar cf - musics | kubectl exec -i servarr-jellyfin-6667f7bd8-qql5h -- tar xf - -
 kubectl cp ./musics servarr-jellyfin-6667f7bd8-qql5h:/media/music 
 ```
 
+Copy with scp 
+
+```
+scp -r -P 30022 -i ./key user@X.X.X.X:/test .
+```
+
+Mount with sshfs
+
+```
+sshfs -p 2222 admin@X.X.X.X:/docker-compose ~/cluster-nas  -o sshfs_debug
+```
+
 Remove all not running pods
 
 ```
