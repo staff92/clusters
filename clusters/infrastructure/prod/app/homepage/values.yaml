@@ -225,6 +225,13 @@ config:
             app: sablier
             showStats: true
             description: "Scale your workloads to zero, on demand"
+        - Portabase-agent:
+            href: https://portabase.io
+            icon: sh-portabase.png
+            namespace: portabase
+            app: portabase-agent
+            showStats: true
+            description: "Agent for the Portabase Server. Database backup & restore"
         # - Traefik:
         #     href: https://traefik.${CLUSTER_DOMAIN}
         #     icon: traefik.png
