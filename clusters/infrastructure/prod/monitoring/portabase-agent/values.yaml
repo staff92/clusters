@@ -47,10 +47,12 @@ spec:
   selector:
     matchLabels:
       app: portabase-agent
+      app.kubernetes.io/name: portabase-agent
   template:
     metadata:
       labels:
         app: portabase-agent
+        app.kubernetes.io/name: portabase-agent
     spec:
       containers:
         - name: agent
