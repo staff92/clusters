@@ -196,11 +196,11 @@ config:
             configurations. Writing technical documentation. ⚙️ Python, React, Postgresql"
             href: https://www.thalesgroup.com/fr
 
-    - CODE:
-      - Awesome!:
-          href: https://github.com/staff92/clusters
-          icon: si-flux.svg
-          description: "This stack is full InfraAsCode with k0s & fluxCD ! Check the code :)"
+    # - CODE:
+    #   - Awesome!:
+    #       href: https://github.com/staff92/clusters
+    #       icon: si-flux.svg
+    #       description: "This stack is full InfraAsCode with k0s & fluxCD ! Check the code :)"
 
     - STACK:
       - Public:
