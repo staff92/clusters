@@ -7,6 +7,7 @@ resources:
   # - redis-pvc.yaml
   - releases.yaml
   - juicefs-sc.yaml
+  - redis-vpn.yaml
   # - test.yaml
 configMapGenerator:
   - name: juicefs-values

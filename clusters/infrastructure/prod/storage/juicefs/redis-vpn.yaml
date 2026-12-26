@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-vpn
+  namespace: kube-system
+spec:
+  type: ClusterIP
+  externalIPs:
+    - 100.64.0.1          
+  selector:
+    app.kubernetes.io/name: redis
+  ports:
+    - port: 6379
+      targetPort: 6379

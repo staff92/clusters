@@ -1054,8 +1054,15 @@ Migration S3
 ```
 rclone config create r2 s3 provider=Cloudflare access_key_id=CLE_R2 secret_access_key=SECRET_R2 endpoint=https://ID.r2.cloudflarestorage.com
 rclone config create seaweed s3 provider=SeaweedFS access_key_id=CLE secret_access_key=SECRET endpoint=http://NAS:8333
-rclone copy r2:bucket seaweed:bucket --progress --transfers 16
-rclone check r2:bucket seaweed:bucket
+
+rclone listremotes
+rclone lsd r2:media
+rclone check r2:media seaweed:media
+
+rclone copy r2:media seaweed:media --progress --transfers 16
+rclone size seaweed:media --fast-list
+
+rclone check r2:media seaweed:media --one-way --size-only --fast-list
 ```
 
 Remove all not running pods
