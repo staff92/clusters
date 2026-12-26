@@ -349,20 +349,20 @@ juicefs-sc
 Clean up metadata (⚠️ Need to fsk / compact / gc often)
 
 ```
-# Mount
+# Mount (optionnal)
 juicefs mount redis://redis.kube-system.svc.cluster.local:6379/1 /tmp/test
 
 # Check metadata
 juicefs fsck redis://redis.kube-system.svc.cluster.local:6379/1 
 
-# Compact (be carefull can crash the pod - Never on the pvc controller)
-juicefs compact /tmp/test --threads 8
-
-# Live check
-juicefs stats /tmp/test
+# Simulation => if OK clean
+juicefs gc redis://redis.kube-system.svc.cluster.local:6379/1 
 
 # Clean
 juicefs gc --delete --compact redis://redis.kube-system.svc.cluster.local:6379/1 
+
+# Live check
+juicefs stats /tmp/test
 
 # Check
 juicefs summary /tmp/test
@@ -1044,7 +1044,18 @@ Unblock volume creation on seaweed
 
 ```
 lock
+
 volume.growth.resume
+
+unlock
+exit
+```
+
+Clean garbage on volumes seaweed 
+
+```
+lock
+volume.vacuum -collection=media -garbageThreshold=0.001
 unlock
 exit
 ```
