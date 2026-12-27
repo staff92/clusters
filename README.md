@@ -1,8 +1,3 @@
-# REQUIREMENTS
-
-  - VM : scaleway
-  - S3 : cloudfare R2
-
 # WORKAROUND
 
 ### Create VM / S3 / VAULT
@@ -15,11 +10,11 @@
 
 ### Set-up Storage Drivers
 
-### Set-up Authentification + IAM 
+### Set-up Authentification 
 
 ### Set up Load-Balancer
 
-### Set up Mail + Alert
+### Monitoring
 
 ### Set-up Applications
 
