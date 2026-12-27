@@ -192,7 +192,7 @@ kubectl annotate bitwardensecrets.k8s.bitwarden.com bitwardensecret-sample force
 
 Default local path in /var/openebs
 
-## CSI driver juicefs 
+## juicefs 
 
 label on namespace to use juice fs
 
@@ -273,7 +273,6 @@ kubectl delete pv pvc-807edeed-7558-45c8-8076-5dc04c4ad463
 kubectl patch pv pvc-3d3bc17f-5004-47b9-8d4a-7257abd4c20a -p '{"spec":{"claimRef":null}}'
 
 #! Should be available now
-pvc-3d3bc17f-5004-47b9-8d4a-7257abd4c20a   1Ti        RWX            Retain           Available                                       juicefs-sc         <unset>                          23h
 
 #! Apply new pvc with the old patched pv 
 apiVersion: v1
@@ -290,22 +289,8 @@ spec:
     requests:
       storage: 1Ti
 
-#! pv
-pvc-3d3bc17f-5004-47b9-8d4a-7257abd4c20a   1Ti        RWX            Retain           Bound    media/servarr-jellyfin-media        juicefs-sc         <unset>                          23h
-
-# pvc
-servarr-jellyfin-media    Bound    pvc-3d3bc17f-5004-47b9-8d4a-7257abd4c20a   1Ti        RWX            juicefs-sc         <unset>                 7m51s
-
 # Restart all pod link with old pv
 kubectl rollout restart deployment servarr-jellyfin servarr-qbittorrent servarr-radarr servarr-bazarr servarr-cleanuparr
-
-# Clean old juicefs-k0s-controller-pvc => delete + edit (finalizer)
-juicefs-k0s-controller-pvc-3d3bc17f-5004-47b9-8d4a-7257abd4c20a-owkslw   1/1     Running   0          13m
-juicefs-k0s-controller-pvc-5a3998ae-5a13-46a9-b69c-330314b2f57a-dlxjzq   1/1     Running   0          16m
-juicefs-k0s-controller-pvc-807edeed-7558-45c8-8076-5dc04c4ad463-txubsi   1/1     Running   0          26m
-
-# should only have pvc-3d3bc17f-5004-47b9-8d4a-7257abd4c20a
-juicefs-k0s-controller-pvc-3d3bc17f-5004-47b9-8d4a-7257abd4c20a-owkslw   1/1     Running   0            15m
 ```
 
 
@@ -320,31 +305,6 @@ We only need one pvc with R/W pods access
   - servarr-qbittorrent
   - servarr-jellyfin
   - sftp-sftpgo
-
-
-You have one pod by pvc mounted
-
-```
-juicefs-k0s-controller-pvc-d135f4a0-5822-46fd-a19e-08899dae4642-dtojdv
-
-pvc-d135f4a0-5822-46fd-a19e-08899dae4642   
-
-1Ti        
-RWX        
-media/servarr-jellyfin-media        
-juicefs-sc   
-
-.
-├── downloads (qittorrent)
-│
-├── movies  (others)
-├── music   (others)
-├── tv      (others)
-│ 
-.
-└── backup  
-[...]
-```
 
 Clean up metadata (⚠️ Need to fsk / compact / gc often)
 
@@ -385,94 +345,60 @@ juicefs quota set redis://redis.kube-system.svc.cluster.local:6379/1 --path /pvc
 kubectl rollout restart deployment servarr-sonarr servarr-radarr servarr-qbittorrent servarr-jellyfin sftp-sftpgo
 
 # Maintenance => Scale down all applications using juicefs
+kubectl scale deployment XXXXXX --replicas 0
 juicefs umount --flush /mnt/jfs
 juicefs status redis://redis.kube-system.svc.cluster.local:6379/1 => Sessions empty
 ```
 
-# LOAD BALANCER + ANALYTICS 
+# LOAD BALANCER 
 
-Opensource analytics => Umami
-plugin traefik => https://plugins.traefik.io/plugins/6710d226573cd7803d65cb15/traefik-umami-feeder
+List of plugins :
+
+- UMAMI
 
 ```
-  plugins:
     umami:
       moduleName: github.com/astappiev/traefik-umami-feeder
       version: v1.4.1
 ```
 
+- CROWDSEC
+
+```
+    crowdsec-bouncer:
+      moduleName: github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin
+      version: v1.7.1
+```
+
+- SABLIER
+
+```
+    sablier:
+      moduleName: "github.com/sablierapp/sablier-traefik-plugin"
+      version: "v1.3.0"
+```
+
+- MAINTENANCE
+
+```
+    traefik-maintenance:
+      moduleName: github.com/TRIMM/traefik-maintenance
+      version: v1.0.1
+
+# Enable maintenance page 
+kubectl scale deployment sftp-sftpgo --replicas 0
+kubectl -n traefik patch cm maintenance-trigger --type merge -p '{"data":{"maintenance.trigger":"on"}}'
+
+# Disable maintenance page
+kubectl scale deployment sftp-sftpgo --replicas 1
+kubectl -n traefik patch cm maintenance-trigger --type merge -p '{"data":{"maintenance.trigger":null}}'
+```
+
 You need to keep the default login [admin/umami] to use the plugin !
 
-# MAIL 
-
-## forwarder 
-
-maildev in auto relay mode. Will be used as smtp server for all other apps ! 
-
-```bash
-curl smtp://localhost:1025 --mail-from test@maildev.com --mail-rcpt ${LDAP_USER1_EMAIL} --upload-file ./mail.txt
-```
-
-Script for welcome mail => Need LDAP and SMTP connection (port forwarding) 
-
-```bash
-bash mail/welcome_mail.sh ${LDAP_USER2_EMAIL} [...] toto@gmail.com
-```
-
-## local
-
-Full stack mail (postfix + dovecot + roundcube)
-
-check https://artifacthub.io/packages/helm/docker-postfix/mail
-
-**Find the DKIM key in pod logs** 
-
-| Sub domain | Type | Value |
-|-----|-----|--------|
-| mail._domainkey | TXT | "v=DKIM1; h=sha256; k=rsa; s=email; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsmOPUcSoMxDPenX0pPvRhVOyWCygbm1aA0QZxVLZ9gmd1zeqbAJp7SyX59oFAvHngepX9j5NB9KPhyKClRQZu53QEP+IZYykVbFp1ijkO76HOlC+1ODLn0wdcZYfMY05ok+GhPHKH7mwMTjuiZOyAUqxWjWoBoKt2dgoRf3XzQOKG6hqnILrMP5O9xsyU5SgC/HfHyetCxnzQDp0a0HFyOQJS6IBdGPQd4E8pIOcki6smPIcEHKINRBntdty1R2kP6zcMZSxvnUi3IXZ7ZWl1AdmLTx6UfbzTnZsFqig243hl1mdBuIBTC270XzbHhP+yTb281WgQ9CNZg3YTfKx2wIDAQAB" |
-| @ | MX | mail.${CLUSTER_DOMAIN}. |
-| @ | MX | "v=spf1 ip4: 1.1.1.1 -all" |
-| mail | A | 1.1.1.1 |
-| _dmarc | jwtSecret | "v=DMARC1; p=none;"|
-
-
-Dovecot : https://gitlab.mareo.fr/services/charts/dovecot/-/tree/main ( LDAP, LTMP, QUOTA, IMAP)
-Webmail : https://github.com/encircle360-oss/helm-charts/tree/main/charts/roundcube
-helm webmail : https://artifacthub.io/packages/helm/encircle360-oss/roundcube
-
-https://github.com/docker-mailserver/docker-mailserver-helm/blob/master/charts/docker-mailserver/values.yaml
-
-https://artifacthub.io/packages/helm/docker-postfix/mail
-
-
-setup dovecot-master add admin@${CLUSTER_DOMAIN}
-
-doveadm mailbox list -u admin@${CLUSTER_DOMAIN}
-doveadm mailbox status -u admin@${CLUSTER_DOMAIN} all Sent
-
-rspamadm pw
-supervisorctl status rspamd
-
-/tmp for cert 
-
-#### 25/TCP,465/TCP,587/TCP,143/TCP,993/TCP,11334/TCP
-
-| Port Interne | Port Externe | Protocole | Service | Explication |
-|---|---|---|---|---|
-| 25 | 30025 | TCP | SMTP | Port standard pour l'envoi d'emails entre serveurs (non sécurisé) |
-| 465 | 30465 | TCP | SMTPS | Port SMTP sécurisé (SSL/TLS) pour les clients email |
-| 587 | 30587 | TCP | Submission | Port SMTP avec authentification pour les clients email |
-| 143 | 30143 | TCP | IMAP | Port standard pour la réception d'emails (non sécurisé) |
-| 993 | 30993 | TCP | IMAPS | Port IMAP sécurisé (SSL/TLS) pour les clients email |
-| 11334 | 31176 | TCP | Rspamd | Interface web de Rspamd (filtre anti-spam) |
-
-# ALERT
+# MONITORING
 
 ## Cluster
-
-github : https://github.com/caronc/apprise/wiki/Notify_email
-doc : https://docs.robusta.dev/master/configuration/sinks/mail.html
-helm: https://github.com/robusta-dev/robusta/blob/master/helm/robusta/values.yaml
 
 ## Probe (https,dns...)
 
@@ -480,7 +406,12 @@ Gatus
 
 # AUTHENTIFICATION
 
+## LDAP
+
   - LDAP for user registration  
+
+## AUTHELIA SSO
+
   - AUTHELIA for proxy auth & apps with SSO
 
 To use forward auth, just add annotation on ingress / ingressroute / httproute
@@ -489,6 +420,9 @@ To use forward auth, just add annotation on ingress / ingressroute / httproute
     annotations:
       traefik.ingress.kubernetes.io/router.middlewares: authelia-forwardauth-authelia@kubernetescrd
 ```
+
+## AUTHELIA ADMIN UI 
+
 
 Authelia Admin implements concept of protected users. Protected users are users which belong to the following groups: lldap_admin, lldap_password_manager, lldap_strict_readonly, authelia_user_manager. Only users with membership in lldap_admin can do anything with other protected users. Protected users are implemented to prevent access rights escalation.
 
@@ -516,7 +450,6 @@ lldap_admin - full access rights
   - Prowlarr: Indexers manager
   - qBittorrent: Download client
   - Radarr: Movies manager
-  - cleanuparr : Clean up 
   - Seer: Media requester / Jellyseerr
   - Sonarr: TV shows manager
 ```
@@ -705,8 +638,6 @@ Example of Movies / TV for testing :
 
 ## SONARR
 
-
-
   - ⚠️ Settings > Downloads Client > Qbittorrent : servarr-qbittorrent-web port 8080
 
   - ⚠️ Settings > Media Management > Root Folders > Add root folders : /media/tv => Check juicefs
@@ -784,11 +715,6 @@ test
 To change notif Users > {{ name.user }} > Edit Settings > Notifications
 ```
 
-## TRACEARR
-
-Need to change manually : ALTER TABLE users ALTER COLUMN username DROP NOT NULL; + add username manually 
-then login and sync jellyfin with an api key
-
 ## CLEANUPARR
 
 
@@ -830,7 +756,7 @@ Lidarr
 Brainzmusic (discovery)
 ```
 
-# VPN
+# VPN WG-PORTAL (depreciated)
 
 wg-portal Settings to create the Tunnel
 
@@ -867,21 +793,6 @@ iptables -A FORWARD -i eno1 -o wg0 -j ACCEPT
 sudo apt install iptables-persistent
 ## COMMANDES
 sudo netfilter-persistent save
-```
-
-# KOPIA
-
-
-```
-
-https://github.com/trueforge-org/truecharts/tree/master/charts/stable/kopia
-
-sftp-sftpgo.media.svc.cluster.local
-
-Need to add sftp repository + encryption secret
-Need to add notification smtp 
-Need to add pvc 
-
 ```
 
 # SFTP
@@ -938,39 +849,7 @@ Link database with agent on dashboard
 
 Create backup / retention / policy 
 
-# BITWARDEN SECRETS 
-
-| app | Secret Key | Bitwarden Secret name | command |
-|-----|-----|--------|---------|
-| ldap | jwtSecret | ldap-jwt | `openssl rand -base64 32` |
-|  | keySeed | ldap-key-seed | `openssl rand -base64 32` |
-|  | ldapUserPass | ldap-admin-password | `openssl rand -base64 24` |
-|  | user1Password | ldap-1-password | `openssl rand -base64 24` |
-|  | userpasswordtemp | ldap-user-password-temp | `openssl rand -base64 24` |
-|  | smtpPassword | ldap-smtp-password-maildev | `openssl rand -base64 24` |
-| authelia | authentication.ldap.password.txt | ldap-admin-password | *(reprise mdp ldap)* |
-|  | identity_validation.reset_password.jwt.hmac.key | authelia-jwt-hmac-key | `openssl rand -hex 32` |
-|  | storage.encryption.key | anthelia-storage-key | `openssl rand -hex 32` |
-|  | session.encryption.key | authelia-session-key | `openssl rand -hex 32` |
-|  | identity_providers.oidc.hmac.key | authelia-oidc-hmac-key | `openssl rand -hex 32` |
-|  | oidc.jwk.RS256.pem | authelia-oidc-jwk | `openssl genrsa 4096` |
-| wg-portal | bind_password | ldap-admin-password | `openssl rand -base64 24` |
-| gitea | bindPassword | ldap-admin-password | *(reprise mdp ldap)* |
-|  | bindDn | ldap-binddn | *(DN manuel)* |
-| juicefs | name | s3-name | *(manuel)* |
-|  | metaurl | s3-metaurl | *(URL manuel)* |
-|  | storage | s3-storage | *(manuel)* |
-|  | provider | s3-provider | *(manuel)* |
-|  | bucket | s3-bucket | *(manuel)* |
-|  | access-key | s3-access-key | `openssl rand -hex 16` |
-|  | secret-key | s3-secret-key | `openssl rand -hex 32` |
-| vaultwarden | admin-token | vault-admin-token | `openssl rand -base64 48` |
-|  | sso-client-secret | vaultwarden-sso-client-secret | `openssl rand -base64 32` |
-|  | sso-authoriy | vaultwarden-sso-authority | *(URL manuel)* |
-|  | sso-client-id | vaultwarden-sso-client-id | *(manuel)* |
-| maildev | smtp-outgoing-password | mail-smtp-password | `openssl rand -base64 24` |
-| sftp | sftp-admin-password | sftp-admin-password | `openssl rand -base64 16` |
-| helm values | sftp-admin-password | sftp-admin-password | `openssl rand -base64 16` |
+# TIPS 
 
 To create new authelia OIDC secrets 
 
@@ -984,8 +863,6 @@ for semaphore
   --from-literal=cookieHash=$(openssl rand -base64 32) \
   --from-literal=cookieEncryption=$(openssl rand -base64 32) \
   --from-literal=accesskeyEncryption=$(openssl rand -base64 32) \
-
-# TIPS 
 
 Check then delete old replicats sets 
 
@@ -1162,157 +1039,6 @@ cscli lapi status
 cscli decisions add --ip X.X.X.X --type captcha --duration 10m --bypass-allowlist
 ```
 
-Ingress 
-
-```
-app/gitea/gitea-values.yaml
-app/homepage/values.yaml
-app/semaphore/values.yaml
-media/servarr/values.yaml (no jelly)
-media/sftpgo/values.yaml
-media/tracearr/ingress.yaml
-security/authelia/authelia-values.yaml
-security/crowdsec/dashboard-values.yaml
-security/ldap/values.yaml
-security/wg-portal/values.yaml
-```
-
-## DB VIEW
-
-
-postgres
-```
-gitea 
-tracearr
-semaphore
-```
-
-sqlite => all other 
-
-
-
-## PLUGINS
-
-```
-# access
-kubectl krew install access-matrix
-kubectl access-matrix
-kubectl access-matrix --namespace default
-
-# access
-kubectl krew install who-can
-kubectl who-can get pods
-
-# view
-kubectl krew install tree
-kubectl tree deployment crowdsec-lapi
-
-# scan 
-kubectl krew install kubesec-scan
-kubectl kubesec-scan -n crowdsec deployment crowdsec-lapi
-
-# Check image outdated
-kubectl krew install outdated
-kubectl outdated
-
-# view unused ressources
-brew install kor
-kor all
-kor version: v0.6.7
-
-# view ressources
-go install github.com/howardjohn/kubectl-resources@latest
-kubectl resources --by namespace
-kubectl resources
-
-# Scan your current cluster
-kubescape scan
-
-# Scan a specific YAML file or directory
-kubescape scan /path/to/manifests/
-
-# Scan a container image for vulnerabilities
-kubescape scan image nginx:latest
-
-NAME                         
-kubescape   
-kubevuln
-node-agent       
-operator       
-storage
-
-CRD
-kubectl get workloadconfigurationscans -A
-kubectl get vulnerabilitymanifests -A
-
-workloadconfigurationscans.spdx.softwarecomposition.kubescape.io
-
-workloadconfigurationscansummaries
-
-vulnerabilitymanifests
-
-vulnerabilitymanifestsummaries
-
-configurationscansummaries
-
-applicationprofiles
-
-sbomspdxv2p3
-```
-
-
-# MESH
-
-helm repo add linkerd-edge https://helm.linkerd.io/edge
-helm install linkerd-crds linkerd-edge/linkerd-crds -n linkerd --create-namespace
-helm install linkerd-control-plane \
-  -n linkerd \
-  --set-file identityTrustAnchorsPEM=ca.crt \
-  --set-file identity.issuer.tls.crtPEM=issuer.crt \
-  --set-file identity.issuer.tls.keyPEM=issuer.key \
-  linkerd-edge/linkerd-control-plane
-
-## with flagger
-helm repo add linkerd https://helm.linkerd.io/stable
-helm install linkerd-crds linkerd/linkerd-crds -n linkerd --create-namespace
-See https://linkerd.io/2/tasks/generate-certificates/ for how to generate the
-
-certs referred below
-helm install linkerd-control-plane linkerd/linkerd-control-plane \
-  -n linkerd \
-  --set-file identityTrustAnchorsPEM=ca.crt \
-  --set-file identity.issuer.tls.crtPEM=issuer.crt \
-  --set-file identity.issuer.tls.keyPEM=issuer.key \
-
-helm install linkerd-viz linkerd/linkerd-viz -n linkerd-viz --create-namespace
-
-helm repo add l5d-smi https://linkerd.github.io/linkerd-smi
-helm install linkerd-smi l5d-smi/linkerd-smi -n linkerd-smi --create-namespace
-
-# Note that linkerdAuthPolicy.create=true is only required for Linkerd 2.12 and
-# later
-helm install flagger flagger/flagger \
-  --namespace flagger-system \
-  --set meshProvider=linkerd \
-  --set metricsServer=http://prometheus.linkerd-viz:9090 \
-  --set linkerdAuthPolicy.create=true
-
-
-```
-
-  linkerd check --pre                         # validate that Linkerd can be installed
-  linkerd install --crds | kubectl apply -f - # install the Linkerd CRDs
-  linkerd install | kubectl apply -f -        # install the control plane into the 'linkerd' namespace
-  linkerd check                               # validate everything worked!
-
-  You can also obtain observability features by installing the viz extension:
-
-  linkerd viz install | kubectl apply -f -  # install the viz extension into the 'linkerd-viz' namespace
-  linkerd viz check                         # validate the extension works!
-  linkerd viz dashboard                     # launch the dashboard
-
-```
-
 # UPGRADE NODE
 
 apt update
@@ -1402,6 +1128,26 @@ Add token to mirotalk App then /p2p in mattermost
 
 # SABLIER 
 
+```
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: servarr-bazarr     
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: servarr-bazarr     
+                labels:
+                  sablier.enable: "true"
+                  sablier.group: bazarr     
+```
+
+
+
+```
     sablier.enable: "true"
     sablier.group: "my-app-group"
     sablier.idle.replicas: "1"
@@ -1411,6 +1157,7 @@ Add token to mirotalk App then /p2p in mattermost
     sablier.idle.cpu: 0.1
     sablier.active.memory: 512m
     sablier.active.cpu: 2.0
+```
 
 
 # HEADSCALE 
@@ -1467,16 +1214,4 @@ tailscale dns status
 /davical-admin user --help
 /davical-admin user list
 /davical-admin user passwd 
-```
-
-
-
-# hedgedoc
-
-```bash 
-
-# DOC
-# https://github.com/trueforge-org/truecharts/tree/master/charts/stable/hedgedoc
-# https://quay.io/hedgedoc/hedgedoc
-
 ```

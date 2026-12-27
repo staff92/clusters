@@ -5,7 +5,6 @@ metadata:
   namespace: traefik
 data:
   maintenance.html: |
-    <meta charset="utf-8">
     <html><head></head><body>Maintenance</body></html>
 ---
 apiVersion: v1
