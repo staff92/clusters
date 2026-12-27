@@ -844,154 +844,6 @@ Link database with agent on dashboard
 
 Create backup / retention / policy 
 
-# TIPS 
-
-To create new authelia OIDC secrets 
-
-```
-docker run --rm authelia/authelia:latest authelia crypto hash generate pbkdf2 --password "XXXXXX"
-
-docker run --rm authelia/authelia:latest authelia crypto hash generate pbkdf2 --variant sha512 --random --random.length 72
-```
-
-for semaphore
-  --from-literal=cookieHash=$(openssl rand -base64 32) \
-  --from-literal=cookieEncryption=$(openssl rand -base64 32) \
-  --from-literal=accesskeyEncryption=$(openssl rand -base64 32) \
-
-Check then delete old replicats sets 
-
-```bash
-kubectl get rs -A --no-headers | awk '$3==0 && $4==0 && $5==0 {print $1, $2}'
-
-kubectl get rs -A -o json | jq -r '.items[] | select(.spec.replicas==0 and .status.replicas==0) | "\(.metadata.namespace) \(.metadata.name)"' | while read ns name; do kubectl delete rs -n "$ns" "$name"; done
-```
-
-force synch (pvc, ingress ...)
-
-```bash
-flux reconcile -n media helmrelease servarr --with-source --force
-```
-
-Pull all images on node (be carefull, resource-heavy)
-
-```bash
-sudo k0s ctr images ls -q | while read img; do sudo k0s ctr images pull "$img"; done
-```
-
-Clean unused
-
-```bash
-sudo k0s ctr images prune --all
-```
-
-Image distroless terminal
-
-```bash
-kubectl debug -it jellysweep-5d748dd864-cbr6t --image=busybox --target=jellysweep -n media
-cd /proc/1/root
-```
-
-Copy from local to pods
-
-```
-tar cf - musics | kubectl exec -i servarr-jellyfin-6667f7bd8-qql5h -- tar xf - -C /media/music 
-
-kubectl cp ./musics servarr-jellyfin-6667f7bd8-qql5h:/media/music 
-```
-
-Copy with scp 
-
-```
-scp -r -P 30022 -i ./key user@X.X.X.X:/test .
-```
-
-Mount with sshfs
-
-```
-sshfs -p 2222 admin@X.X.X.X:/docker-compose ~/cluster-nas  -o sshfs_debug
-```
-
-Unblock volume creation on seaweed 
-
-```
-lock
-
-volume.growth.resume
-
-unlock
-exit
-```
-
-Clean garbage on volumes seaweed 
-
-```
-lock
-volume.vacuum -collection=media -garbageThreshold=0.001
-unlock
-exit
-```
-
-Migration S3
-
-```
-rclone config create r2 s3 provider=Cloudflare access_key_id=CLE_R2 secret_access_key=SECRET_R2 endpoint=https://ID.r2.cloudflarestorage.com
-rclone config create seaweed s3 provider=SeaweedFS access_key_id=CLE secret_access_key=SECRET endpoint=http://NAS:8333
-
-rclone listremotes
-rclone lsd r2:media
-rclone check r2:media seaweed:media
-
-rclone copy r2:media seaweed:media --progress --transfers 16
-rclone size seaweed:media --fast-list
-
-rclone check r2:media seaweed:media --one-way --size-only --fast-list
-```
-
-Remove all not running pods
-
-```
-kubectl delete pods -A --field-selector=status.phase!=Running
-
-kubectl get rs --all-namespaces | awk '$4==0 && $3==0 {print $1, $2}' | while read ns rs; do kubectl delete rs $rs -n $ns; done
-```
-
-Clean unused image on k0s podman 
-
-```
-podman exec -it XX sh
-
-k0s ctr images ls
-k0s ctr images prune --all
-```
-
-Clean juicefs cache
-
-```
-podman exec -it XX sh
-
-du -hs /var/jfsCache
-rm -rf /var/jfsCache/df357eae-cbc8-41b0-81c1-bab489844b89/raw/chunks/*
-```
-
-```
-# replace mac os cli
-LC_ALL=C find clusters -type f -exec sed -i '' 's|test|toto|g' {} + 
-```
-
-```
-# show images name + tag
-k0s ctr images ls -q | grep -v sha256
-```
-
-```
-kubectl apply -f debug_vault.yml 
-kubectl exec -it sqlite-debug -- sh  
-sqlite3 /data/db.sqlite3
-sqlite> delete from sso_auth;
-sqlite> delete from sso_user;
-```
-
 ## CROWDSEC
 
 ```
@@ -1209,4 +1061,152 @@ tailscale dns status
 /davical-admin user --help
 /davical-admin user list
 /davical-admin user passwd 
+```
+
+# TIPS 
+
+To create new authelia OIDC secrets 
+
+```
+docker run --rm authelia/authelia:latest authelia crypto hash generate pbkdf2 --password "XXXXXX"
+
+docker run --rm authelia/authelia:latest authelia crypto hash generate pbkdf2 --variant sha512 --random --random.length 72
+```
+
+for semaphore
+  --from-literal=cookieHash=$(openssl rand -base64 32) \
+  --from-literal=cookieEncryption=$(openssl rand -base64 32) \
+  --from-literal=accesskeyEncryption=$(openssl rand -base64 32) \
+
+Check then delete old replicats sets 
+
+```bash
+kubectl get rs -A --no-headers | awk '$3==0 && $4==0 && $5==0 {print $1, $2}'
+
+kubectl get rs -A -o json | jq -r '.items[] | select(.spec.replicas==0 and .status.replicas==0) | "\(.metadata.namespace) \(.metadata.name)"' | while read ns name; do kubectl delete rs -n "$ns" "$name"; done
+```
+
+force synch (pvc, ingress ...)
+
+```bash
+flux reconcile -n media helmrelease servarr --with-source --force
+```
+
+Pull all images on node (be carefull, resource-heavy)
+
+```bash
+sudo k0s ctr images ls -q | while read img; do sudo k0s ctr images pull "$img"; done
+```
+
+Clean unused
+
+```bash
+sudo k0s ctr images prune --all
+```
+
+Image distroless terminal
+
+```bash
+kubectl debug -it jellysweep-5d748dd864-cbr6t --image=busybox --target=jellysweep -n media
+cd /proc/1/root
+```
+
+Copy from local to pods
+
+```
+tar cf - musics | kubectl exec -i servarr-jellyfin-6667f7bd8-qql5h -- tar xf - -C /media/music 
+
+kubectl cp ./musics servarr-jellyfin-6667f7bd8-qql5h:/media/music 
+```
+
+Copy with scp 
+
+```
+scp -r -P 30022 -i ./key user@X.X.X.X:/test .
+```
+
+Mount with sshfs
+
+```
+sshfs -p 2222 admin@X.X.X.X:/docker-compose ~/cluster-nas  -o sshfs_debug
+```
+
+Unblock volume creation on seaweed 
+
+```
+lock
+
+volume.growth.resume
+
+unlock
+exit
+```
+
+Clean garbage on volumes seaweed 
+
+```
+lock
+volume.vacuum -collection=media -garbageThreshold=0.001
+unlock
+exit
+```
+
+Migration S3
+
+```
+rclone config create r2 s3 provider=Cloudflare access_key_id=CLE_R2 secret_access_key=SECRET_R2 endpoint=https://ID.r2.cloudflarestorage.com
+rclone config create seaweed s3 provider=SeaweedFS access_key_id=CLE secret_access_key=SECRET endpoint=http://NAS:8333
+
+rclone listremotes
+rclone lsd r2:media
+rclone check r2:media seaweed:media
+
+rclone copy r2:media seaweed:media --progress --transfers 16
+rclone size seaweed:media --fast-list
+
+rclone check r2:media seaweed:media --one-way --size-only --fast-list
+```
+
+Remove all not running pods
+
+```
+kubectl delete pods -A --field-selector=status.phase!=Running
+
+kubectl get rs --all-namespaces | awk '$4==0 && $3==0 {print $1, $2}' | while read ns rs; do kubectl delete rs $rs -n $ns; done
+```
+
+Clean unused image on k0s podman 
+
+```
+podman exec -it XX sh
+
+k0s ctr images ls
+k0s ctr images prune --all
+```
+
+Clean juicefs cache
+
+```
+podman exec -it XX sh
+
+du -hs /var/jfsCache
+rm -rf /var/jfsCache/df357eae-cbc8-41b0-81c1-bab489844b89/raw/chunks/*
+```
+
+```
+# replace mac os cli
+LC_ALL=C find clusters -type f -exec sed -i '' 's|test|toto|g' {} + 
+```
+
+```
+# show images name + tag
+k0s ctr images ls -q | grep -v sha256
+```
+
+```
+kubectl apply -f debug_vault.yml 
+kubectl exec -it sqlite-debug -- sh  
+sqlite3 /data/db.sqlite3
+sqlite> delete from sso_auth;
+sqlite> delete from sso_user;
 ```
