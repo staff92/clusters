@@ -567,7 +567,13 @@ providers:
 # - "--providers.file.filename=/config/dynamic.toml"
 # - "--ping"
 # - "--ping.entrypoint=web"`
-volumes: []
+volumes:
+  - name: maintenance-page
+    mountPath: /maintenance/page
+    type: configMap
+  - name: maintenance-trigger
+    mountPath: /maintenance/trigger
+    type: configMap
 # - name: public-cert
 #   mountPath: "/certs"
 #   type: secret

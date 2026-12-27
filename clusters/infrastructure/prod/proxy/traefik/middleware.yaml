@@ -1,17 +1,17 @@
-# ---
-# apiVersion: traefik.io/v1alpha1
-# kind: Middleware
-# metadata:
-#   name: maintenance-traefik
-#   namespace: traefik
-# spec:
-#   plugin:
-#     traefik-maintenance:
-#       enabled: true
-#       filename: '/path/to/maintenance.html'
-#       triggerFilename: '/path/to/maintenance.trigger'
-#       httpResponseCode: 503
-#       httpContentType: 'text/html; charset=utf-8'
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: maintenance-traefik
+  namespace: traefik
+spec:
+  plugin:
+    traefik-maintenance:
+      enabled: true
+      filename: /maintenance/page/maintenance.html
+      triggerFilename: /maintenance/trigger/maintenance.trigger
+      httpResponseCode: 503
+      httpContentType: 'text/html; charset=utf-8'
 
 ---
 apiVersion: traefik.io/v1alpha1

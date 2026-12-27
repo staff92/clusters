@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: maintenance-page
+  namespace: traefik
+data:
+  maintenance.html: |
+    <meta charset="utf-8">
+    <html><head></head><body>Maintenance</body></html>
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: maintenance-trigger
+  namespace: traefik
+data: {"maintenance.trigger":"on"}

@@ -9,6 +9,7 @@ resources:
   - middleware.yaml
   # - whitelist.yaml
   - release.yaml
+  - maintenance.yaml
 configMapGenerator:
   - name: traefik-values
     files:
