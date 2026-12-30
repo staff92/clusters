@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: maintenance, namespace: traefik}
+data:
+  default.conf: |
+    server {
+      listen 80;
+      root /usr/share/nginx/html;
+      location / { try_files /index.html =404; }
+    }
+  index.html: |
+    <!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="30">
+    <title>Maintenance</title>
+    <h1>Maintenance en cours</h1>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: maintenance, namespace: traefik}
+spec:
+  selector: {matchLabels: {app: maintenance}}
+  template:
+    metadata: {labels: {app: maintenance}}
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          volumeMounts:
+            - {name: web, mountPath: /etc/nginx/conf.d/default.conf, subPath: default.conf}
+            - {name: web, mountPath: /usr/share/nginx/html/index.html, subPath: index.html}
+      volumes:
+        - name: web
+          configMap: {name: maintenance}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: maintenance, namespace: traefik}
+spec:
+  selector: {app: maintenance}
+  ports: [{port: 80}]
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata: {name: maintenance-page, namespace: traefik}
+spec:
+  errors:
+    status: ["502-504"]
+    query: /
+    service: {name: maintenance, port: 80}

@@ -11,6 +11,7 @@ resources:
   - storage/juicefs
 #! PROXY
   - proxy/traefik
+  - proxy/maintenance
   - proxy/metallb
   - proxy/sablier
   - proxy/goaccess
