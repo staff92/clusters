@@ -172,9 +172,9 @@ experimental:
     sablier:
       moduleName: "github.com/sablierapp/sablier-traefik-plugin"
       version: "v1.3.0"
-    traefik-maintenance:
-      moduleName: github.com/TRIMM/traefik-maintenance
-      version: v1.0.1
+    # traefik-maintenance:
+    #   moduleName: github.com/TRIMM/traefik-maintenance
+    #   version: v1.0.1
     # tailscale-access:
     #   moduleName: "github.com/hhftechnology/tailscale-access"
     #   version: "v2.0.0"
