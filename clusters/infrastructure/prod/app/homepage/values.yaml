@@ -276,9 +276,9 @@ config:
         memory: true
         network: true 
         uptime: true
-    - search:
-        provider: duckduckgo
-        target: _blank
+    # - search:
+    #     provider: duckduckgo
+    #     target: _blank
     - greeting:
         text_size: 2xl
         text:  "Welcome to my home { Lab & Skills }"
