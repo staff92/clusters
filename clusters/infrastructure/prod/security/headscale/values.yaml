@@ -198,7 +198,7 @@ ingress:
   enabled: true
   className: "traefik"
   annotations: 
-    traefik.ingress.kubernetes.io/router.middlewares: traefik-crowdsec-bouncer@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: traefik-crowdsec-bouncer@kubernetescrd,traefik-maintenance-page@kubernetescrd 
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: "Headscale"
     gethomepage.dev/description: "Headscale aims to implement a self-hosted, open source alternative to the Tailscale control server."

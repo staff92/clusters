@@ -284,6 +284,8 @@ ingressRoute:
   middlewares: 
     - name: 'crowdsec-bouncer-appsec'
       namespace: 'traefik'
+    - name: 'maintenance-page'
+      namespace: 'traefik'
   # -- TLS configuration
   tls: {}
 

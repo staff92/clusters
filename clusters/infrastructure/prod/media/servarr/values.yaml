@@ -106,6 +106,7 @@ jellyfin:
     enabled: true
     labels: {}
     annotations:
+      traefik.ingress.kubernetes.io/router.middlewares: traefik-maintenance-page@kubernetescrd 
       #traefik.ingress.kubernetes.io/router.middlewares: traefik-crowdsec-bouncer@kubernetescrd
       #traefik.ingress.kubernetes.io/router.middlewares: traefik-botblocker@kubernetescrd
       #traefik.ingress.kubernetes.io/router.middlewares: traefik-crowdsec-bouncer@kubernetescrd

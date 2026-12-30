@@ -457,6 +457,8 @@ ingress:
           before:
           - name: 'crowdsec-bouncer-appsec'
             namespace: 'traefik'
+          - name: maintenance-page
+            namespace: 'traefik'
           # - name: 'crowdsec-bouncer-appsec'
           #   namespace: 'traefik'
 
