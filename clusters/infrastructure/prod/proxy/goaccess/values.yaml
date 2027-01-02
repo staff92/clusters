@@ -83,7 +83,8 @@ initContainers:
       - -c
       - |
         set -e
-        wget -O /tmp/city.gz "https://download.db-ip.com/free/dbip-city-lite-$(date +%Y-%m).mmdb.gz"
+        curl -fL --retry 5 --retry-delay 5 --retry-all-errors \
+          -o /tmp/city.gz "https://download.db-ip.com/free/dbip-city-lite-$$(date +%Y-%m).mmdb.gz"
         gunzip -c /tmp/city.gz > /geoip/city.mmdb
         chmod 644 /geoip/city.mmdb
         ls -l /geoip
