@@ -14,7 +14,7 @@ resources:
   - proxy/maintenance
   - proxy/metallb
   - proxy/sablier
-  - proxy/goaccess
+  # - proxy/goaccess
 #! SECURITY
   - security/ldap
   - security/authelia
